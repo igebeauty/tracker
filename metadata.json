@@ -1,0 +1,6 @@
+{
+  "name": "LUNA — Private Offline Cycle & Pregnancy Tracker",
+  "description": "Offline-first reproductive health, period, fertility, and pregnancy tracker with local storage persistence, schema migrations, AES-256-GCM encrypted backups, and optional PIN privacy lock.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
