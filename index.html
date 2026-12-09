@@ -18,12 +18,19 @@
       --primary-text: #6D499D;
       --lavender-light: #EDE4F5;
       --lavender-sec: #E8DDF5;
-      --period-pink: #E98B9E;
-      --period-pink-deep: #C45971;
-      --period-light: #F9E4E9;
-      --fertile-green: #83BCA5;
-      --fertile-light: #E8F5EF;
-      --ovulation-green: #54A98B;
+      --period-pink: #E03B52;
+      --period-pink-deep: #B42338;
+      --period-light: #FCE8EB;
+      --fertile-green: #3E9B6F;
+      --fertile-light: #E6F5EC;
+      --ovulation-green: #45A87D;
+      --ovulation-yellow: #F4C542;
+      --chance-low-bg: #E8F1FC;
+      --chance-low-text: #1F5596;
+      --chance-med-bg: #FFF3DC;
+      --chance-med-text: #A25808;
+      --chance-high-bg: #DCF6E8;
+      --chance-high-text: #137247;
       --pregnancy-pink: #E9A9BC;
       --pregnancy-light: #FCEEF3;
       --event-blue: #8EAED9;
@@ -58,12 +65,19 @@
       --primary-text: #D7C2F5;
       --lavender-light: #2D233E;
       --lavender-sec: #362B4A;
-      --period-pink: #E58C9E;
-      --period-pink-deep: #F3A9B8;
-      --period-light: rgba(233, 139, 158, 0.18);
-      --fertile-green: #7BC4A6;
-      --fertile-light: rgba(131, 188, 165, 0.17);
-      --ovulation-green: #58B897;
+      --period-pink: #E64E65;
+      --period-pink-deep: #FF94A5;
+      --period-light: rgba(227, 83, 107, 0.22);
+      --fertile-green: #69C299;
+      --fertile-light: rgba(105, 194, 153, 0.19);
+      --ovulation-green: #4AB889;
+      --ovulation-yellow: #F5CE5B;
+      --chance-low-bg: rgba(142, 174, 217, 0.18);
+      --chance-low-text: #A5C4EC;
+      --chance-med-bg: rgba(244, 197, 66, 0.18);
+      --chance-med-text: #F7C97E;
+      --chance-high-bg: rgba(74, 184, 137, 0.22);
+      --chance-high-text: #7BE0B3;
       --pregnancy-pink: #E6A4B8;
       --pregnancy-light: rgba(233, 169, 188, 0.17);
       --event-blue: #8FB2E0;
@@ -503,14 +517,14 @@
       padding: 6px 0;
     }
     .cal-day-btn {
-      min-height: 48px;
+      min-height: 54px;
       padding: 4px 2px;
       border-radius: 14px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
+      gap: 2px;
       position: relative;
       border: 1.5px solid transparent;
       background-color: transparent;
@@ -543,18 +557,37 @@
       color: var(--text);
     }
     .cal-day-btn.is-ovulation {
-      background-color: var(--ovulation-green);
+      background: linear-gradient(155deg, var(--ovulation-green) 0%, #65BA6A 100%);
       color: #FFFFFF;
+      border-color: var(--ovulation-yellow);
     }
     .cal-day-btn.is-preg-milestone:not(.is-period) {
       background-color: var(--lavender-light);
+    }
+    .cal-day-icon-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 2px;
+      min-height: 14px;
+      max-width: 100%;
+    }
+    .cal-egg-life {
+      font-size: 8px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: #FFFDE7;
+      white-space: nowrap;
+      opacity: 0.96;
     }
     .cal-dots {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 3px;
-      height: 6px;
+      height: 5px;
     }
     .cal-dot {
       width: 5px;
@@ -565,6 +598,8 @@
     .cal-dot-event { background-color: var(--event-blue); }
     .cal-dot-sym { background-color: var(--primary); }
     .cal-dot-preg { background-color: var(--pregnancy-pink); }
+    .cal-dot-pill { background-color: #2BA88C; }
+    .cal-dot-pill-missed { background-color: var(--warn); }
     .cal-day-btn.is-period .cal-dot,
     .cal-day-btn.is-ovulation .cal-dot {
       background-color: #FFFFFF;
@@ -573,7 +608,7 @@
     .cal-legend {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px 16px;
+      gap: 10px 14px;
       margin-top: 14px;
       padding-top: 12px;
       border-top: 1px solid var(--border);
@@ -591,6 +626,71 @@
       border-radius: 999px;
       display: inline-block;
       border: 1px solid transparent;
+    }
+    .legend-icon-badge {
+      width: 20px;
+      height: 20px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Pregnancy chance badge */
+    .chance-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+      border: 1px solid transparent;
+    }
+    .chance-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .chance-low {
+      background-color: var(--chance-low-bg);
+      color: var(--chance-low-text);
+      border-color: color-mix(in srgb, var(--chance-low-text) 25%, transparent);
+    }
+    .chance-low .chance-dot { background-color: #2E6FBE; }
+    .chance-medium {
+      background-color: var(--chance-med-bg);
+      color: var(--chance-med-text);
+      border-color: color-mix(in srgb, var(--chance-med-text) 28%, transparent);
+    }
+    .chance-medium .chance-dot { background-color: #DF8217; }
+    .chance-high {
+      background-color: var(--chance-high-bg);
+      color: var(--chance-high-text);
+      border-color: color-mix(in srgb, var(--chance-high-text) 32%, transparent);
+    }
+    .chance-high .chance-dot { background-color: #169B60; }
+
+    /* Switch Toggle */
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      background-color: var(--card-soft);
+      border-radius: 14px;
+    }
+    .toggle-chk {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
     }
 
     /* Segmented Tabs */
@@ -945,7 +1045,8 @@
       .cycle-day-big { font-size: 34px; }
       .quick-grid { gap: 8px; }
       .quick-tile { min-height: 78px; padding: 10px 6px; font-size: 12px; }
-      .cal-day-btn { min-height: 44px; border-radius: 12px; }
+      .cal-day-btn { min-height: 48px; border-radius: 12px; }
+      .cal-egg-life { font-size: 7.5px; }
     }
   </style>
 </head>
@@ -963,7 +1064,7 @@
           <button type="button" class="desktop-nav-btn" data-tab="calendar">Calendar</button>
           <button type="button" class="desktop-nav-btn" data-tab="insights">Insights</button>
           <button type="button" class="desktop-nav-btn" data-tab="pregnancy">Pregnancy</button>
-          <button type="button" class="desktop-nav-btn" data-tab="profile">Profile</button>
+          <button type="button" class="desktop-nav-btn" data-tab="profile">Settings</button>
         </nav>
 
         <div class="header-actions">
@@ -1000,7 +1101,7 @@
         </button>
         <button type="button" class="bnav-btn" data-tab="profile">
           <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>
-          <span>Profile</span>
+          <span>Settings</span>
         </button>
       </div>
     </nav>
@@ -1133,6 +1234,413 @@
         }
       ];
 
+      var LANGUAGES = [
+        { code: 'en', label: 'English', locale: 'en-US' },
+        { code: 'zh', label: '中文 (Chinese)', locale: 'zh-CN' },
+        { code: 'es', label: 'Español (Spanish)', locale: 'es-ES' },
+        { code: 'hi', label: 'हिन्दी (Hindi)', locale: 'hi-IN' },
+        { code: 'ar', label: 'العربية (Arabic)', locale: 'ar-SA', rtl: true },
+        { code: 'pt', label: 'Português (Portuguese)', locale: 'pt-BR' },
+        { code: 'bn', label: 'বাংলা (Bengali)', locale: 'bn-BD' },
+        { code: 'ru', label: 'Русский (Russian)', locale: 'ru-RU' },
+        { code: 'ja', label: '日本語 (Japanese)', locale: 'ja-JP' },
+        { code: 'de', label: 'Deutsch (German)', locale: 'de-DE' },
+        { code: 'fr', label: 'Français (French)', locale: 'fr-FR' },
+        { code: 'it', label: 'Italiano (Italian)', locale: 'it-IT' },
+        { code: 'nl', label: 'Nederlands (Dutch)', locale: 'nl-NL' },
+        { code: 'ko', label: '한국어 (Korean)', locale: 'ko-KR' },
+        { code: 'tr', label: 'Türkçe (Turkish)', locale: 'tr-TR' },
+        { code: 'pl', label: 'Polski (Polish)', locale: 'pl-PL' },
+        { code: 'uk', label: 'Українська (Ukrainian)', locale: 'uk-UA' },
+        { code: 'el', label: 'Ελληνικά (Greek)', locale: 'el-GR' },
+        { code: 'bg', label: 'Български (Bulgarian)', locale: 'bg-BG' },
+        { code: 'sv', label: 'Svenska (Swedish)', locale: 'sv-SE' },
+        { code: 'vi', label: 'Tiếng Việt (Vietnamese)', locale: 'vi-VN' },
+        { code: 'id', label: 'Bahasa Indonesia (Indonesian)', locale: 'id-ID' },
+        { code: 'ro', label: 'Română (Romanian)', locale: 'ro-RO' },
+        { code: 'cs', label: 'Čeština (Czech)', locale: 'cs-CZ' }
+      ];
+
+      var I18N = {
+        en: {
+          nav_home: 'Home', nav_calendar: 'Calendar', nav_insights: 'Insights', nav_pregnancy: 'Pregnancy', nav_profile: 'Settings',
+          good_morning: 'Good morning', good_afternoon: 'Good afternoon', good_evening: 'Good evening',
+          done: 'Done', close: 'Close', cancel: 'Cancel', save: 'Save',
+          chance_prefix: 'Pregnancy chance', chance_low: 'Low chance', chance_medium: 'Medium chance', chance_high: 'High chance',
+          period: 'Period', predicted: 'Predicted', fertile: 'Fertile', ovulation: 'Ovulation', events: 'Events', symptoms: 'Symptoms',
+          egg_lifespan: '12–24h egg lifespan', egg_lifespan_short: '12–24h',
+          log_period_start: 'Log Period Start', edit_period: 'Edit Period', im_pregnant: "I'm Pregnant",
+          days_pregnant: 'days pregnant', expected_delivery: 'Expected delivery date',
+          quick_log: 'Quick log', today_reminders: 'Today & Reminders', add_event: '+ Add Event',
+          pill_tracker: 'Pill Tracker (Anticonception)', pill_taken: 'Taken', pill_missed: 'Missed', pill_placebo: 'Placebo',
+          your_name: 'Your Name (for greeting)', language_label: 'App Language', popup_reminders: 'In-App Popup Reminders',
+          rem_fertile: 'Fertile day popup reminder', rem_period: 'Period start popup reminder', rem_ovulation: 'Ovulation day popup reminder', rem_pill: 'Daily pill popup reminder',
+          enable_pill: 'Enable Pill Tracking', reminder_title: "Today's Cycle Reminder", got_it: 'Got it', open_settings: 'Settings'
+        },
+        zh: {
+          nav_home: '主页', nav_calendar: '日历', nav_insights: '统计', nav_pregnancy: '孕期', nav_profile: '设置',
+          good_morning: '早上好', good_afternoon: '下午好', good_evening: '晚上好',
+          done: '完成', close: '关闭', cancel: '取消', save: '保存',
+          chance_prefix: '受孕概率', chance_low: '低概率', chance_medium: '中概率', chance_high: '高概率',
+          period: '经期', predicted: '预测经期', fertile: '易孕期', ovulation: '排卵日', events: '日程', symptoms: '症状',
+          egg_lifespan: '卵子存活 12–24小时', egg_lifespan_short: '12–24h',
+          log_period_start: '记录经期开始', edit_period: '编辑经期', im_pregnant: '我怀孕了',
+          days_pregnant: '已怀孕天数', expected_delivery: '预产期',
+          quick_log: '快速记录', today_reminders: '今日与提醒', add_event: '+ 添加日程',
+          pill_tracker: '避孕药追踪', pill_taken: '已服用', pill_missed: '漏服', pill_placebo: '安慰剂',
+          your_name: '您的名字', language_label: '语言设置', popup_reminders: '应用内弹窗提醒',
+          rem_fertile: '易孕日弹窗提醒', rem_period: '经期开始弹窗提醒', rem_ovulation: '排卵日弹窗提醒', rem_pill: '每日服药弹窗提醒',
+          enable_pill: '开启避孕药追踪', reminder_title: '今日周期提醒', got_it: '知道了', open_settings: '设置'
+        },
+        es: {
+          nav_home: 'Inicio', nav_calendar: 'Calendario', nav_insights: 'Estadísticas', nav_pregnancy: 'Embarazo', nav_profile: 'Ajustes',
+          good_morning: 'Buenos días', good_afternoon: 'Buenas tardes', good_evening: 'Buenas noches',
+          done: 'Listo', close: 'Cerrar', cancel: 'Cancelar', save: 'Guardar',
+          chance_prefix: 'Probabilidad de embarazo', chance_low: 'Baja', chance_medium: 'Media', chance_high: 'Alta',
+          period: 'Período', predicted: 'Previsto', fertile: 'Fértil', ovulation: 'Ovulación', events: 'Eventos', symptoms: 'Síntomas',
+          egg_lifespan: 'Vida del óvulo: 12–24h', egg_lifespan_short: '12–24h',
+          log_period_start: 'Registrar inicio', edit_period: 'Editar período', im_pregnant: 'Estoy embarazada',
+          days_pregnant: 'días de embarazo', expected_delivery: 'Fecha probable de parto',
+          quick_log: 'Registro rápido', today_reminders: 'Hoy y recordatorios', add_event: '+ Evento',
+          pill_tracker: 'Control de la píldora', pill_taken: 'Tomada', pill_missed: 'Olvidada', pill_placebo: 'Placebo',
+          your_name: 'Tu nombre', language_label: 'Idioma', popup_reminders: 'Recordatorios emergentes',
+          rem_fertile: 'Aviso de día fértil', rem_period: 'Aviso de inicio de período', rem_ovulation: 'Aviso de día de ovulación', rem_pill: 'Aviso diario de píldora',
+          enable_pill: 'Activar seguimiento de píldora', reminder_title: 'Recordatorio de hoy', got_it: 'Entendido', open_settings: 'Ajustes'
+        },
+        hi: {
+          nav_home: 'होम', nav_calendar: 'कैलेंडर', nav_insights: 'आँकड़े', nav_pregnancy: 'गर्भावस्था', nav_profile: 'सेटिंग्स',
+          good_morning: 'सुप्रभात', good_afternoon: 'नमस्कार', good_evening: 'शुभ संध्या',
+          done: 'हो गया', close: 'बंद करें', cancel: 'रद्द करें', save: 'सहेजें',
+          chance_prefix: 'गर्भधारण की संभावना', chance_low: 'कम संभावना', chance_medium: 'मध्यम संभावना', chance_high: 'उच्च संभावना',
+          period: 'मासिक धर्म', predicted: 'अनुमानित', fertile: 'उर्वर दिन', ovulation: 'ओव्यूलेशन', events: 'कार्यक्रम', symptoms: 'लक्षण',
+          egg_lifespan: 'अंडे का जीवनकाल: 12–24 घंटे', egg_lifespan_short: '12–24h',
+          log_period_start: 'पीरियड शुरू दर्ज करें', edit_period: 'संपादित करें', im_pregnant: 'मैं गर्भवती हूँ',
+          days_pregnant: 'गर्भावस्था के दिन', expected_delivery: 'प्रसव की संभावित तिथि',
+          quick_log: 'त्वरित लॉग', today_reminders: 'आज और रिमाइंडर', add_event: '+ कार्यक्रम जोड़ें',
+          pill_tracker: 'गर्भनिरोधक गोली ट्रैकर', pill_taken: 'ली गई', pill_missed: 'छूटी', pill_placebo: 'प्लेसबो',
+          your_name: 'आपका नाम', language_label: 'भाषा', popup_reminders: 'ऐप पॉपअप रिमाइंडर',
+          rem_fertile: 'उर्वर दिन रिमाइंडर', rem_period: 'पीरियड शुरू रिमाइंडर', rem_ovulation: 'ओव्यूलेशन दिन रिमाइंडर', rem_pill: 'दैनिक गोली रिमाइंडर',
+          enable_pill: 'गोली ट्रैकिंग चालू करें', reminder_title: 'आज का रिमाइंडर', got_it: 'समझ गई', open_settings: 'सेटिंग्स'
+        },
+        ar: {
+          nav_home: 'الرئيسية', nav_calendar: 'التقويم', nav_insights: 'الإحصاءات', nav_pregnancy: 'الحمل', nav_profile: 'الإعدادات',
+          good_morning: 'صباح الخير', good_afternoon: 'مساء الخير', good_evening: 'مساء النور',
+          done: 'تم', close: 'إغلاق', cancel: 'إلغاء', save: 'حفظ',
+          chance_prefix: 'فرصة الحمل', chance_low: 'فرصة منخفضة', chance_medium: 'فرصة متوسطة', chance_high: 'فرصة عالية',
+          period: 'الدورة', predicted: 'متوقعة', fertile: 'خصوبة', ovulation: 'الإباضة', events: 'مواعيد', symptoms: 'أعراض',
+          egg_lifespan: 'عمر البويضة: 12–24 ساعة', egg_lifespan_short: '12–24h',
+          log_period_start: 'تسجيل بداية الدورة', edit_period: 'تعديل الدورة', im_pregnant: 'أنا حامل',
+          days_pregnant: 'أيام الحمل', expected_delivery: 'تاريخ الولادة المتوقع',
+          quick_log: 'تسجيل سريع', today_reminders: 'اليوم والتنبيهات', add_event: '+ إضافة حدث',
+          pill_tracker: 'تتبع حبوب منع الحمل', pill_taken: 'تم أخذها', pill_missed: 'فاتت', pill_placebo: 'وهمية',
+          your_name: 'اسمك', language_label: 'اللغة', popup_reminders: 'تنبيهات منبثقة داخل التطبيق',
+          rem_fertile: 'تنبيه يوم الخصوبة', rem_period: 'تنبيه بداية الدورة', rem_ovulation: 'تنبيه يوم الإباضة', rem_pill: 'تنبيه الحبة اليومي',
+          enable_pill: 'تفعيل تتبع الحبوب', reminder_title: 'تذكير اليوم', got_it: 'حسناً', open_settings: 'الإعدادات'
+        },
+        pt: {
+          nav_home: 'Início', nav_calendar: 'Calendário', nav_insights: 'Análises', nav_pregnancy: 'Gravidez', nav_profile: 'Configurações',
+          good_morning: 'Bom dia', good_afternoon: 'Boa tarde', good_evening: 'Boa noite',
+          done: 'Concluído', close: 'Fechar', cancel: 'Cancelar', save: 'Salvar',
+          chance_prefix: 'Chance de engravidar', chance_low: 'Chance baixa', chance_medium: 'Chance média', chance_high: 'Chance alta',
+          period: 'Menstruação', predicted: 'Prevista', fertile: 'Fértil', ovulation: 'Ovulação', events: 'Eventos', symptoms: 'Sintomas',
+          egg_lifespan: 'Vida do óvulo: 12–24h', egg_lifespan_short: '12–24h',
+          log_period_start: 'Registrar início', edit_period: 'Editar período', im_pregnant: 'Estou grávida',
+          days_pregnant: 'dias de gravidez', expected_delivery: 'Data prevista do parto',
+          quick_log: 'Registro rápido', today_reminders: 'Hoje e lembretes', add_event: '+ Evento',
+          pill_tracker: 'Controle da pílula', pill_taken: 'Tomada', pill_missed: 'Esquecida', pill_placebo: 'Placebo',
+          your_name: 'Seu nome', language_label: 'Idioma', popup_reminders: 'Lembretes pop-up no app',
+          rem_fertile: 'Lembrete de dia fértil', rem_period: 'Lembrete de início da menstruação', rem_ovulation: 'Lembrete de ovulação', rem_pill: 'Lembrete diário da pílula',
+          enable_pill: 'Ativar controle da pílula', reminder_title: 'Lembrete de hoje', got_it: 'Entendi', open_settings: 'Configurações'
+        },
+        bn: {
+          nav_home: 'হোম', nav_calendar: 'ক্যালেন্ডার', nav_insights: 'তথ্য', nav_pregnancy: 'গর্ভাবস্থা', nav_profile: 'সেটিংস',
+          good_morning: 'সুপ্রভাত', good_afternoon: 'শুভ অপরাহ্ন', good_evening: 'শুভ সন্ধ্যা',
+          done: 'সম্পন্ন', close: 'বন্ধ', cancel: 'বাতিল', save: 'সংরক্ষণ',
+          chance_prefix: 'গর্ভধারণের সম্ভাবনা', chance_low: 'কম', chance_medium: 'মাঝারি', chance_high: 'উচ্চ',
+          period: 'পিরিয়ড', predicted: 'সম্ভাব্য', fertile: 'উর্বর', ovulation: 'ওভুলেশন', events: 'ইভেন্ট', symptoms: 'লক্ষণ',
+          egg_lifespan: 'ডিম্বাণুর আয়ু: ১২–২৪ ঘণ্টা', egg_lifespan_short: '12–24h',
+          log_period_start: 'পিরিয়ড শুরু লগ করুন', edit_period: 'সম্পাদনা', im_pregnant: 'আমি গর্ভবতী',
+          days_pregnant: 'গর্ভাবস্থার দিন', expected_delivery: 'সম্ভাব্য প্রসবের তারিখ',
+          quick_log: 'দ্রুত লগ', today_reminders: 'আজ ও রিমাইন্ডার', add_event: '+ ইভেন্ট',
+          pill_tracker: 'পিল ট্র্যাকার', pill_taken: 'খাওয়া হয়েছে', pill_missed: 'বাদ পড়েছে', pill_placebo: 'প্লাসিবো',
+          your_name: 'আপনার নাম', language_label: 'ভাষা', popup_reminders: 'পপআপ রিমাইন্ডার',
+          rem_fertile: 'উর্বর দিনের রিমাইন্ডার', rem_period: 'পিরিয়ড শুরুর রিমাইন্ডার', rem_ovulation: 'ওভুলেশন দিনের রিমাইন্ডার', rem_pill: 'দৈনিক পিল রিমাইন্ডার',
+          enable_pill: 'পিল ট্র্যাকিং চালু করুন', reminder_title: 'আজকের রিমাইন্ডার', got_it: 'ঠিক আছে', open_settings: 'সেটিংস'
+        },
+        ru: {
+          nav_home: 'Главная', nav_calendar: 'Календарь', nav_insights: 'Статистика', nav_pregnancy: 'Беременность', nav_profile: 'Настройки',
+          good_morning: 'Доброе утро', good_afternoon: 'Добрый день', good_evening: 'Добрый вечер',
+          done: 'Готово', close: 'Закрыть', cancel: 'Отмена', save: 'Сохранить',
+          chance_prefix: 'Шанс зачатия', chance_low: 'Низкий шанс', chance_medium: 'Средний шанс', chance_high: 'Высокий шанс',
+          period: 'Менструация', predicted: 'Прогноз', fertile: 'Фертильный', ovulation: 'Овуляция', events: 'События', symptoms: 'Симптомы',
+          egg_lifespan: 'Жизнь яйцеклетки: 12–24 ч', egg_lifespan_short: '12–24ч',
+          log_period_start: 'Начало цикла', edit_period: 'Изменить цикл', im_pregnant: 'Я беременна',
+          days_pregnant: 'дней беременности', expected_delivery: 'Предполагаемая дата родов',
+          quick_log: 'Быстрая запись', today_reminders: 'Сегодня и напоминания', add_event: '+ Событие',
+          pill_tracker: 'Контроль таблеток', pill_taken: 'Принята', pill_missed: 'Пропущена', pill_placebo: 'Плацебо',
+          your_name: 'Ваше имя', language_label: 'Язык', popup_reminders: 'Всплывающие напоминания',
+          rem_fertile: 'Напоминание о фертильном дне', rem_period: 'Напоминание о начале цикла', rem_ovulation: 'Напоминание о дне овуляции', rem_pill: 'Напоминание о таблетке',
+          enable_pill: 'Включить трекер таблеток', reminder_title: 'Напоминание на сегодня', got_it: 'Понятно', open_settings: 'Настройки'
+        },
+        ja: {
+          nav_home: 'ホーム', nav_calendar: 'カレンダー', nav_insights: '統計', nav_pregnancy: '妊娠', nav_profile: '設定',
+          good_morning: 'おはようございます', good_afternoon: 'こんにちは', good_evening: 'こんばんは',
+          done: '完了', close: '閉じる', cancel: 'キャンセル', save: '保存',
+          chance_prefix: '妊娠の可能性', chance_low: '低い', chance_medium: '中程度', chance_high: '高い',
+          period: '生理', predicted: '予測', fertile: '妊娠しやすい日', ovulation: '排卵日', events: '予定', symptoms: '症状',
+          egg_lifespan: '卵子の寿命: 12〜24時間', egg_lifespan_short: '12–24h',
+          log_period_start: '生理開始を記録', edit_period: '生理を編集', im_pregnant: '妊娠しました',
+          days_pregnant: '妊娠日数', expected_delivery: '出産予定日',
+          quick_log: 'クイック記録', today_reminders: '今日とリマインダー', add_event: '+ 予定を追加',
+          pill_tracker: 'ピル管理', pill_taken: '服用済み', pill_missed: '飲み忘れ', pill_placebo: '休薬・プラセボ',
+          your_name: 'お名前', language_label: '言語', popup_reminders: 'アプリ内ポップアップ通知',
+          rem_fertile: '妊娠しやすい日の通知', rem_period: '生理開始日の通知', rem_ovulation: '排卵日の通知', rem_pill: '毎日のピル通知',
+          enable_pill: 'ピル管理を有効にする', reminder_title: '今日のリマインダー', got_it: 'OK', open_settings: '設定'
+        },
+        de: {
+          nav_home: 'Start', nav_calendar: 'Kalender', nav_insights: 'Statistik', nav_pregnancy: 'Schwanger', nav_profile: 'Einstellungen',
+          good_morning: 'Guten Morgen', good_afternoon: 'Guten Tag', good_evening: 'Guten Abend',
+          done: 'Fertig', close: 'Schließen', cancel: 'Abbrechen', save: 'Speichern',
+          chance_prefix: 'Schwangerschaftschance', chance_low: 'Geringe Chance', chance_medium: 'Mittlere Chance', chance_high: 'Hohe Chance',
+          period: 'Periode', predicted: 'Vorhergesagt', fertile: 'Fruchtbar', ovulation: 'Eisprung', events: 'Termine', symptoms: 'Symptome',
+          egg_lifespan: 'Eizell-Lebensdauer: 12–24 Std.', egg_lifespan_short: '12–24h',
+          log_period_start: 'Periodenbeginn', edit_period: 'Periode bearbeiten', im_pregnant: 'Ich bin schwanger',
+          days_pregnant: 'Tage schwanger', expected_delivery: 'Voraussichtlicher Entbindungstermin',
+          quick_log: 'Schnelleingabe', today_reminders: 'Heute & Erinnerungen', add_event: '+ Termin',
+          pill_tracker: 'Pillen-Tracker', pill_taken: 'Genommen', pill_missed: 'Vergessen', pill_placebo: 'Placebo',
+          your_name: 'Dein Name', language_label: 'Sprache', popup_reminders: 'Popup-Erinnerungen',
+          rem_fertile: 'Fruchtbarer Tag Erinnerung', rem_period: 'Periodenbeginn Erinnerung', rem_ovulation: 'Eisprung Erinnerung', rem_pill: 'Tägliche Pillen-Erinnerung',
+          enable_pill: 'Pillen-Tracking aktivieren', reminder_title: 'Heutige Erinnerung', got_it: 'Verstanden', open_settings: 'Einstellungen'
+        },
+        fr: {
+          nav_home: 'Accueil', nav_calendar: 'Calendrier', nav_insights: 'Analyses', nav_pregnancy: 'Grossesse', nav_profile: 'Réglages',
+          good_morning: 'Bonjour', good_afternoon: 'Bon après-midi', good_evening: 'Bonsoir',
+          done: 'Terminé', close: 'Fermer', cancel: 'Annuler', save: 'Enregistrer',
+          chance_prefix: 'Chance de grossesse', chance_low: 'Faible chance', chance_medium: 'Chance moyenne', chance_high: 'Forte chance',
+          period: 'Règles', predicted: 'Prévues', fertile: 'Fertile', ovulation: 'Ovulation', events: 'Événements', symptoms: 'Symptômes',
+          egg_lifespan: "Durée de vie de l'ovule : 12–24h", egg_lifespan_short: '12–24h',
+          log_period_start: 'Début des règles', edit_period: 'Modifier les règles', im_pregnant: 'Je suis enceinte',
+          days_pregnant: 'jours de grossesse', expected_delivery: "Date d'accouchement prévue",
+          quick_log: 'Ajout rapide', today_reminders: "Aujourd'hui & rappels", add_event: '+ Événement',
+          pill_tracker: 'Suivi de la pilule', pill_taken: 'Prise', pill_missed: 'Oubliée', pill_placebo: 'Placebo',
+          your_name: 'Votre prénom', language_label: 'Langue', popup_reminders: 'Rappels pop-up',
+          rem_fertile: 'Rappel jour fertile', rem_period: 'Rappel début des règles', rem_ovulation: "Rappel jour d'ovulation", rem_pill: 'Rappel quotidien pilule',
+          enable_pill: 'Activer le suivi pilule', reminder_title: "Rappel d'aujourd'hui", got_it: 'Compris', open_settings: 'Réglages'
+        },
+        it: {
+          nav_home: 'Home', nav_calendar: 'Calendario', nav_insights: 'Statistiche', nav_pregnancy: 'Gravidanza', nav_profile: 'Impostazioni',
+          good_morning: 'Buongiorno', good_afternoon: 'Buon pomeriggio', good_evening: 'Buonasera',
+          done: 'Fatto', close: 'Chiudi', cancel: 'Annulla', save: 'Salva',
+          chance_prefix: 'Probabilità di gravidanza', chance_low: 'Bassa probabilità', chance_medium: 'Media probabilità', chance_high: 'Alta probabilità',
+          period: 'Ciclo', predicted: 'Previsto', fertile: 'Fertile', ovulation: 'Ovulazione', events: 'Eventi', symptoms: 'Sintomi',
+          egg_lifespan: 'Vita ovulo: 12–24 ore', egg_lifespan_short: '12–24h',
+          log_period_start: 'Inizio ciclo', edit_period: 'Modifica ciclo', im_pregnant: 'Sono incinta',
+          days_pregnant: 'giorni di gravidanza', expected_delivery: 'Data presunta del parto',
+          quick_log: 'Registro rapido', today_reminders: 'Oggi e promemoria', add_event: '+ Evento',
+          pill_tracker: 'Tracker Pillola', pill_taken: 'Presa', pill_missed: 'Dimenticata', pill_placebo: 'Placebo',
+          your_name: 'Il tuo nome', language_label: 'Lingua', popup_reminders: 'Promemoria popup',
+          rem_fertile: 'Avviso giorno fertile', rem_period: 'Avviso inizio ciclo', rem_ovulation: 'Avviso giorno ovulazione', rem_pill: 'Avviso pillola giornaliero',
+          enable_pill: 'Attiva tracciamento pillola', reminder_title: 'Promemoria di oggi', got_it: 'Ho capito', open_settings: 'Impostazioni'
+        },
+        nl: {
+          nav_home: 'Home', nav_calendar: 'Kalender', nav_insights: 'Statistieken', nav_pregnancy: 'Zwanger', nav_profile: 'Instellingen',
+          good_morning: 'Goedemorgen', good_afternoon: 'Goedemiddag', good_evening: 'Goedenavond',
+          done: 'Klaar', close: 'Sluiten', cancel: 'Annuleren', save: 'Opslaan',
+          chance_prefix: 'Kans op zwangerschap', chance_low: 'Lage kans', chance_medium: 'Gemiddelde kans', chance_high: 'Hoge kans',
+          period: 'Menstruatie', predicted: 'Verwacht', fertile: 'Vruchtbaar', ovulation: 'Ovulatie', events: 'Afspraken', symptoms: 'Symptomen',
+          egg_lifespan: 'Levensduur eicel: 12–24 uur', egg_lifespan_short: '12–24u',
+          log_period_start: 'Start menstruatie', edit_period: 'Menstruatie bewerken', im_pregnant: 'Ik ben zwanger',
+          days_pregnant: 'dagen zwanger', expected_delivery: 'Uitgerekende datum',
+          quick_log: 'Snel loggen', today_reminders: 'Vandaag & herinneringen', add_event: '+ Afspraak',
+          pill_tracker: 'Pil tracker (Anticonceptie)', pill_taken: 'Ingenomen', pill_missed: 'Vergeten', pill_placebo: 'Placebo',
+          your_name: 'Jouw naam', language_label: 'Taal', popup_reminders: 'Pop-up herinneringen',
+          rem_fertile: 'Herinnering vruchtbare dag', rem_period: 'Herinnering menstruatiestart', rem_ovulation: 'Herinnering ovulatiedag', rem_pill: 'Dagelijkse pilherinnering',
+          enable_pill: 'Pil tracking inschakelen', reminder_title: 'Herinnering voor vandaag', got_it: 'Begrepen', open_settings: 'Instellingen'
+        },
+        ko: {
+          nav_home: '홈', nav_calendar: '캘린더', nav_insights: '통계', nav_pregnancy: '임신', nav_profile: '설정',
+          good_morning: '좋은 아침이에요', good_afternoon: '좋은 오후예요', good_evening: '편안한 저녁이에요',
+          done: '완료', close: '닫기', cancel: '취소', save: '저장',
+          chance_prefix: '임신 가능성', chance_low: '낮음', chance_medium: '보통', chance_high: '높음',
+          period: '생리', predicted: '예정', fertile: '가임기', ovulation: '배란일', events: '일정', symptoms: '증상',
+          egg_lifespan: '난자 생존: 12–24시간', egg_lifespan_short: '12–24h',
+          log_period_start: '생리 시작 기록', edit_period: '생리 수정', im_pregnant: '임신했어요',
+          days_pregnant: '임신 일수', expected_delivery: '출산 예정일',
+          quick_log: '빠른 기록', today_reminders: '오늘 및 알림', add_event: '+ 일정 추가',
+          pill_tracker: '피임약 트래커', pill_taken: '복용', pill_missed: '미복용', pill_placebo: '휴약/위약',
+          your_name: '이름', language_label: '언어', popup_reminders: '앱 내 팝업 알림',
+          rem_fertile: '가임기 알림', rem_period: '생리 시작 알림', rem_ovulation: '배란일 알림', rem_pill: '매일 피임약 알림',
+          enable_pill: '피임약 추적 사용', reminder_title: '오늘의 알림', got_it: '확인', open_settings: '설정'
+        },
+        tr: {
+          nav_home: 'Ana Sayfa', nav_calendar: 'Takvim', nav_insights: 'İstatistikler', nav_pregnancy: 'Gebelik', nav_profile: 'Ayarlar',
+          good_morning: 'Günaydın', good_afternoon: 'İyi günler', good_evening: 'İyi akşamlar',
+          done: 'Bitti', close: 'Kapat', cancel: 'İptal', save: 'Kaydet',
+          chance_prefix: 'Hamile kalma olasılığı', chance_low: 'Düşük olasılık', chance_medium: 'Orta olasılık', chance_high: 'Yüksek olasılık',
+          period: 'Regl', predicted: 'Tahmini', fertile: 'Doğurgan', ovulation: 'Yumurtlama', events: 'Etkinlikler', symptoms: 'Belirtiler',
+          egg_lifespan: 'Yumurta ömrü: 12–24 saat', egg_lifespan_short: '12–24s',
+          log_period_start: 'Regl Başlangıcı', edit_period: 'Regl Düzenle', im_pregnant: 'Hamileyim',
+          days_pregnant: 'günlük hamile', expected_delivery: 'Tahmini doğum tarihi',
+          quick_log: 'Hızlı kayıt', today_reminders: 'Bugün ve Hatırlatmalar', add_event: '+ Etkinlik',
+          pill_tracker: 'Doğum Kontrol Hapı', pill_taken: 'Alındı', pill_missed: 'Unutuldu', pill_placebo: 'Plasebo',
+          your_name: 'Adınız', language_label: 'Dil', popup_reminders: 'Uygulama İçi Açılır Uyarılar',
+          rem_fertile: 'Doğurgan gün uyarısı', rem_period: 'Regl başlangıç uyarısı', rem_ovulation: 'Yumurtlama günü uyarısı', rem_pill: 'Günlük hap uyarısı',
+          enable_pill: 'Hap takibini aç', reminder_title: 'Bugünün Hatırlatması', got_it: 'Tamam', open_settings: 'Ayarlar'
+        },
+        pl: {
+          nav_home: 'Start', nav_calendar: 'Kalendarz', nav_insights: 'Statystyki', nav_pregnancy: 'Ciąża', nav_profile: 'Ustawienia',
+          good_morning: 'Dzień dobry', good_afternoon: 'Miłego popołudnia', good_evening: 'Dobry wieczór',
+          done: 'Gotowe', close: 'Zamknij', cancel: 'Anuluj', save: 'Zapisz',
+          chance_prefix: 'Szansa na ciążę', chance_low: 'Niska szansa', chance_medium: 'Średnia szansa', chance_high: 'Wysoka szansa',
+          period: 'Okres', predicted: 'Przewidywany', fertile: 'Dni płodne', ovulation: 'Owulacja', events: 'Wydarzenia', symptoms: 'Objawy',
+          egg_lifespan: 'Życie komórki: 12–24h', egg_lifespan_short: '12–24h',
+          log_period_start: 'Początek okresu', edit_period: 'Edytuj okres', im_pregnant: 'Jestem w ciąży',
+          days_pregnant: 'dni ciąży', expected_delivery: 'Przewidywany termin porodu',
+          quick_log: 'Szybki wpis', today_reminders: 'Dziś i przypomnienia', add_event: '+ Wydarzenie',
+          pill_tracker: 'Antykoncepcja (Tabletki)', pill_taken: 'Wzięta', pill_missed: 'Pominięta', pill_placebo: 'Placebo',
+          your_name: 'Twoje imię', language_label: 'Język', popup_reminders: 'Powiadomienia w aplikacji',
+          rem_fertile: 'Przypomnienie o dniach płodnych', rem_period: 'Przypomnienie o okresie', rem_ovulation: 'Przypomnienie o owulacji', rem_pill: 'Przypomnienie o tabletce',
+          enable_pill: 'Włącz śledzenie tabletek', reminder_title: 'Dzisiejsze przypomnienie', got_it: 'Rozumiem', open_settings: 'Ustawienia'
+        },
+        uk: {
+          nav_home: 'Головна', nav_calendar: 'Календар', nav_insights: 'Статистика', nav_pregnancy: 'Вагітність', nav_profile: 'Налаштування',
+          good_morning: 'Доброго ранку', good_afternoon: 'Доброго дня', good_evening: 'Доброго вечора',
+          done: 'Готово', close: 'Закрити', cancel: 'Скасувати', save: 'Зберегти',
+          chance_prefix: 'Ймовірність вагітності', chance_low: 'Низька', chance_medium: 'Середня', chance_high: 'Висока',
+          period: 'Менструація', predicted: 'Прогноз', fertile: 'Фертильні дні', ovulation: 'Овуляція', events: 'Події', symptoms: 'Симптоми',
+          egg_lifespan: 'Життя яйцеклітини: 12–24 год', egg_lifespan_short: '12–24г',
+          log_period_start: 'Початок місячних', edit_period: 'Редагувати', im_pregnant: 'Я вагітна',
+          days_pregnant: 'днів вагітності', expected_delivery: 'Очікувана дата пологів',
+          quick_log: 'Швидкий запис', today_reminders: 'Сьогодні та нагадування', add_event: '+ Подія',
+          pill_tracker: 'Трекер пігулок', pill_taken: 'Прийнято', pill_missed: 'Пропущено', pill_placebo: 'Плацебо',
+          your_name: "Ваше ім'я", language_label: 'Мова', popup_reminders: 'Спливаючі нагадування',
+          rem_fertile: 'Нагадування про фертильний день', rem_period: 'Нагадування про початок циклу', rem_ovulation: 'Нагадування про овуляцію', rem_pill: 'Щоденне нагадування про пігулку',
+          enable_pill: 'Увімкнути трекер пігулок', reminder_title: 'Нагадування на сьогодні', got_it: 'Зрозуміло', open_settings: 'Налаштування'
+        },
+        el: {
+          nav_home: 'Αρχική', nav_calendar: 'Ημερολόγιο', nav_insights: 'Στατιστικά', nav_pregnancy: 'Εγκυμοσύνη', nav_profile: 'Ρυθμίσεις',
+          good_morning: 'Καλημέρα', good_afternoon: 'Καλό μεσημέρι', good_evening: 'Καλησπέρα',
+          done: 'Έτοιμο', close: 'Κλείσιμο', cancel: 'Ακύρωση', save: 'Αποθήκευση',
+          chance_prefix: 'Πιθανότητα εγκυμοσύνης', chance_low: 'Χαμηλή πιθανότητα', chance_medium: 'Μέτρια πιθανότητα', chance_high: 'Υψηλή πιθανότητα',
+          period: 'Περίοδος', predicted: 'Πρόβλεψη', fertile: 'Γόνιμες', ovulation: 'Ωορρηξία', events: 'Γεγονότα', symptoms: 'Συμπτώματα',
+          egg_lifespan: 'Διάρκεια ωαρίου: 12–24 ώρες', egg_lifespan_short: '12–24ω',
+          log_period_start: 'Έναρξη περιόδου', edit_period: 'Επεξεργασία', im_pregnant: 'Είμαι έγκυος',
+          days_pregnant: 'ημέρες εγκυμοσύνης', expected_delivery: 'Πιθανή ημερομηνία τοκετού',
+          quick_log: 'Γρήγορη καταγραφή', today_reminders: 'Σήμερα & Υπενθυμίσεις', add_event: '+ Γεγονός',
+          pill_tracker: 'Παρακολούθηση Χαπιού', pill_taken: 'Ελήφθη', pill_missed: 'Παραλείφθηκε', pill_placebo: 'Placebo',
+          your_name: 'Το όνομά σας', language_label: 'Γλώσσα', popup_reminders: 'Αναδυόμενες υπενθυμίσεις',
+          rem_fertile: 'Υπενθύμιση γόνιμης ημέρας', rem_period: 'Υπενθύμιση έναρξης περιόδου', rem_ovulation: 'Υπενθύμιση ωορρηξίας', rem_pill: 'Καθημερινή υπενθύμιση χαπιού',
+          enable_pill: 'Ενεργοποίηση χαπιού', reminder_title: 'Σημερινή υπενθύμιση', got_it: 'Εντάξει', open_settings: 'Ρυθμίσεις'
+        },
+        bg: {
+          nav_home: 'Начало', nav_calendar: 'Календар', nav_insights: 'Статистика', nav_pregnancy: 'Бременност', nav_profile: 'Настройки',
+          good_morning: 'Добро утро', good_afternoon: 'Добър ден', good_evening: 'Добър вечер',
+          done: 'Готово', close: 'Затвори', cancel: 'Отказ', save: 'Запази',
+          chance_prefix: 'Шанс за бременност', chance_low: 'Нисък шанс', chance_medium: 'Среден шанс', chance_high: 'Висок шанс',
+          period: 'Цикъл', predicted: 'Прогноза', fertile: 'Плодородни', ovulation: 'Овулация', events: 'Събития', symptoms: 'Симптоми',
+          egg_lifespan: 'Живот на яйцеклетката: 12–24 ч.', egg_lifespan_short: '12–24ч',
+          log_period_start: 'Начало на цикъл', edit_period: 'Редакция', im_pregnant: 'Бременна съм',
+          days_pregnant: 'дни бременност', expected_delivery: 'Очаквана дата на раждане',
+          quick_log: 'Бърз запис', today_reminders: 'Днес и напомняния', add_event: '+ Събитие',
+          pill_tracker: 'Хапчета (Контрацепция)', pill_taken: 'Взето', pill_missed: 'Пропуснато', pill_placebo: 'Плацебо',
+          your_name: 'Вашето име', language_label: 'Език', popup_reminders: 'Изскачащи напомняния',
+          rem_fertile: 'Напомняне за плодороден ден', rem_period: 'Напомняне за начало на цикъл', rem_ovulation: 'Напомняне за овулация', rem_pill: 'Дневно напомняне за хапче',
+          enable_pill: 'Включи следене на хапчета', reminder_title: 'Днешно напомняне', got_it: 'Разбрах', open_settings: 'Настройки'
+        },
+        sv: {
+          nav_home: 'Hem', nav_calendar: 'Kalender', nav_insights: 'Statistik', nav_pregnancy: 'Graviditet', nav_profile: 'Inställningar',
+          good_morning: 'God morgon', good_afternoon: 'God eftermiddag', good_evening: 'God kväll',
+          done: 'Klar', close: 'Stäng', cancel: 'Avbryt', save: 'Spara',
+          chance_prefix: 'Graviditetschans', chance_low: 'Låg chans', chance_medium: 'Medel chans', chance_high: 'Hög chans',
+          period: 'Mens', predicted: 'Beräknad', fertile: 'Fertil', ovulation: 'Ägglossning', events: 'Händelser', symptoms: 'Symtom',
+          egg_lifespan: 'Äggets livslängd: 12–24h', egg_lifespan_short: '12–24h',
+          log_period_start: 'Logga mensstart', edit_period: 'Ändra mens', im_pregnant: 'Jag är gravid',
+          days_pregnant: 'dagars graviditet', expected_delivery: 'Beräknat förlossningsdatum',
+          quick_log: 'Snabblogg', today_reminders: 'Idag & Påminnelser', add_event: '+ Händelse',
+          pill_tracker: 'P-piller', pill_taken: 'Taget', pill_missed: 'Missat', pill_placebo: 'Placebo',
+          your_name: 'Ditt namn', language_label: 'Språk', popup_reminders: 'Popup-påminnelser',
+          rem_fertile: 'Påminnelse fertil dag', rem_period: 'Påminnelse mensstart', rem_ovulation: 'Påminnelse ägglossning', rem_pill: 'Daglig p-pillerpåminnelse',
+          enable_pill: 'Aktivera p-piller spårning', reminder_title: 'Dagens påminnelse', got_it: 'Uppfattat', open_settings: 'Inställningar'
+        },
+        vi: {
+          nav_home: 'Trang chủ', nav_calendar: 'Lịch', nav_insights: 'Thống kê', nav_pregnancy: 'Thai kỳ', nav_profile: 'Cài đặt',
+          good_morning: 'Chào buổi sáng', good_afternoon: 'Chào buổi chiều', good_evening: 'Chào buổi tối',
+          done: 'Xong', close: 'Đóng', cancel: 'Hủy', save: 'Lưu',
+          chance_prefix: 'Khả năng thụ thai', chance_low: 'Thấp', chance_medium: 'Trung bình', chance_high: 'Cao',
+          period: 'Kinh nguyệt', predicted: 'Dự kiến', fertile: 'Dễ thụ thai', ovulation: 'Rụng trứng', events: 'Sự kiện', symptoms: 'Triệu chứng',
+          egg_lifespan: 'Tuổi thọ trứng: 12–24 giờ', egg_lifespan_short: '12–24h',
+          log_period_start: 'Bắt đầu kỳ kinh', edit_period: 'Sửa kỳ kinh', im_pregnant: 'Tôi đã mang thai',
+          days_pregnant: 'ngày mang thai', expected_delivery: 'Ngày dự sinh',
+          quick_log: 'Ghi nhanh', today_reminders: 'Hôm nay & Nhắc nhở', add_event: '+ Sự kiện',
+          pill_tracker: 'Theo dõi thuốc tránh thai', pill_taken: 'Đã uống', pill_missed: 'Quên', pill_placebo: 'Giả dược',
+          your_name: 'Tên của bạn', language_label: 'Ngôn ngữ', popup_reminders: 'Thông báo bật lên',
+          rem_fertile: 'Nhắc ngày dễ thụ thai', rem_period: 'Nhắc ngày bắt đầu kinh', rem_ovulation: 'Nhắc ngày rụng trứng', rem_pill: 'Nhắc uống thuốc hằng ngày',
+          enable_pill: 'Bật theo dõi thuốc', reminder_title: 'Nhắc nhở hôm nay', got_it: 'Đã hiểu', open_settings: 'Cài đặt'
+        },
+        id: {
+          nav_home: 'Beranda', nav_calendar: 'Kalender', nav_insights: 'Statistik', nav_pregnancy: 'Kehamilan', nav_profile: 'Pengaturan',
+          good_morning: 'Selamat pagi', good_afternoon: 'Selamat siang', good_evening: 'Selamat malam',
+          done: 'Selesai', close: 'Tutup', cancel: 'Batal', save: 'Simpan',
+          chance_prefix: 'Peluang hamil', chance_low: 'Rendah', chance_medium: 'Sedang', chance_high: 'Tinggi',
+          period: 'Haid', predicted: 'Prediksi', fertile: 'Masa subur', ovulation: 'Ovulasi', events: 'Acara', symptoms: 'Gejala',
+          egg_lifespan: 'Usia sel telur: 12–24 jam', egg_lifespan_short: '12–24j',
+          log_period_start: 'Catat Mulai Haid', edit_period: 'Edit Haid', im_pregnant: 'Saya Hamil',
+          days_pregnant: 'hari kehamilan', expected_delivery: 'Perkiraan tanggal lahir',
+          quick_log: 'Catat cepat', today_reminders: 'Hari Ini & Pengingat', add_event: '+ Acara',
+          pill_tracker: 'Pelacak Pil KB', pill_taken: 'Diminum', pill_missed: 'Terlewat', pill_placebo: 'Plasebo',
+          your_name: 'Nama Anda', language_label: 'Bahasa', popup_reminders: 'Pengingat Popup',
+          rem_fertile: 'Pengingat hari subur', rem_period: 'Pengingat mulai haid', rem_ovulation: 'Pengingat hari ovulasi', rem_pill: 'Pengingat pil harian',
+          enable_pill: 'Aktifkan pelacak pil', reminder_title: 'Pengingat Hari Ini', got_it: 'Mengerti', open_settings: 'Pengaturan'
+        },
+        ro: {
+          nav_home: 'Acasă', nav_calendar: 'Calendar', nav_insights: 'Statistici', nav_pregnancy: 'Sarcină', nav_profile: 'Setări',
+          good_morning: 'Bună dimineața', good_afternoon: 'Bună ziua', good_evening: 'Bună seara',
+          done: 'Gata', close: 'Închide', cancel: 'Anulează', save: 'Salvează',
+          chance_prefix: 'Șansă de sarcină', chance_low: 'Șansă scăzută', chance_medium: 'Șansă medie', chance_high: 'Șansă ridicată',
+          period: 'Menstruație', predicted: 'Prezisă', fertile: 'Fertilă', ovulation: 'Ovulație', events: 'Evenimente', symptoms: 'Simptome',
+          egg_lifespan: 'Durată de viață ovul: 12–24h', egg_lifespan_short: '12–24h',
+          log_period_start: 'Început menstruație', edit_period: 'Editează', im_pregnant: 'Sunt însărcinată',
+          days_pregnant: 'zile de sarcină', expected_delivery: 'Data probabilă a nașterii',
+          quick_log: 'Jurnal rapid', today_reminders: 'Azi și mementouri', add_event: '+ Eveniment',
+          pill_tracker: 'Tracker Pilulă', pill_taken: 'Luată', pill_missed: 'Omisă', pill_placebo: 'Placebo',
+          your_name: 'Numele tău', language_label: 'Limbă', popup_reminders: 'Mementouri pop-up',
+          rem_fertile: 'Memento zi fertilă', rem_period: 'Memento început menstruație', rem_ovulation: 'Memento zi ovulație', rem_pill: 'Memento zilnic pilulă',
+          enable_pill: 'Activează tracker pilulă', reminder_title: 'Memento pentru azi', got_it: 'Am înțeles', open_settings: 'Setări'
+        },
+        cs: {
+          nav_home: 'Domů', nav_calendar: 'Kalendář', nav_insights: 'Statistiky', nav_pregnancy: 'Těhotenství', nav_profile: 'Nastavení',
+          good_morning: 'Dobré ráno', good_afternoon: 'Dobré odpoledne', good_evening: 'Dobrý večer',
+          done: 'Hotovo', close: 'Zavřít', cancel: 'Zrušit', save: 'Uložit',
+          chance_prefix: 'Šance na otěhotnění', chance_low: 'Nízká šance', chance_medium: 'Střední šance', chance_high: 'Vysoká šance',
+          period: 'Menstruace', predicted: 'Předpověď', fertile: 'Plodné dny', ovulation: 'Ovulace', events: 'Události', symptoms: 'Příznaky',
+          egg_lifespan: 'Životnost vajíčka: 12–24h', egg_lifespan_short: '12–24h',
+          log_period_start: 'Začátek menstruace', edit_period: 'Upravit', im_pregnant: 'Jsem těhotná',
+          days_pregnant: 'dní těhotenství', expected_delivery: 'Předpokládaný termín porodu',
+          quick_log: 'Rychlý zápis', today_reminders: 'Dnes a připomínky', add_event: '+ Událost',
+          pill_tracker: 'Antikoncepce (Pilulka)', pill_taken: 'Vzato', pill_missed: 'Vynecháno', pill_placebo: 'Placebo',
+          your_name: 'Vaše jméno', language_label: 'Jazyk', popup_reminders: 'Vyskakovací připomínky',
+          rem_fertile: 'Připomínka plodného dne', rem_period: 'Připomínka začátku menstruace', rem_ovulation: 'Připomínka ovulace', rem_pill: 'Denní připomínka pilulky',
+          enable_pill: 'Zapnout sledování pilulek', reminder_title: 'Dnešní připomínka', got_it: 'Rozumím', open_settings: 'Nastavení'
+        }
+      };
+
+      function getLangConfig(code) {
+        for (var i = 0; i < LANGUAGES.length; i++) {
+          if (LANGUAGES[i].code === code) return LANGUAGES[i];
+        }
+        return LANGUAGES[0];
+      }
+
+      function t(key) {
+        var lang = 'en';
+        try {
+          var st = typeof getActiveState === 'function' ? getActiveState() : null;
+          if (st && st.settings && st.settings.language) lang = st.settings.language;
+        } catch (e) {}
+        var dict = I18N[lang] || I18N.en;
+        return dict[key] !== undefined ? dict[key] : (I18N.en[key] !== undefined ? I18N.en[key] : key);
+      }
+
       /* =========================================================================
          MODULE 2: DATE UTILITIES (ISO YYYY-MM-DD, CALENDAR-SAFE UTC MATH)
          ========================================================================= */
@@ -1214,11 +1722,19 @@
           return dd + '/' + mm + '/' + yyyy;
         },
 
+        getLocale: function () {
+          try {
+            var st = typeof getActiveState === 'function' ? getActiveState() : null;
+            if (st && st.settings && st.settings.language) return getLangConfig(st.settings.language).locale;
+          } catch (e) {}
+          return undefined;
+        },
+
         formatLong: function (iso) {
           var p = this.parseParts(iso);
           if (!p) return iso || '—';
           var dt = new Date(Date.UTC(p.year, p.month - 1, p.day));
-          return new Intl.DateTimeFormat(undefined, {
+          return new Intl.DateTimeFormat(this.getLocale(), {
             weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'
           }).format(dt);
         },
@@ -1227,23 +1743,34 @@
           var p = this.parseParts(iso);
           if (!p) return '';
           var dt = new Date(Date.UTC(p.year, p.month - 1, 1));
-          return new Intl.DateTimeFormat(undefined, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(dt);
+          return new Intl.DateTimeFormat(this.getLocale(), { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(dt);
         },
 
         formatShort: function (iso) {
           var p = this.parseParts(iso);
           if (!p) return '';
           var dt = new Date(Date.UTC(p.year, p.month - 1, p.day));
-          return new Intl.DateTimeFormat(undefined, { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(dt);
+          return new Intl.DateTimeFormat(this.getLocale(), { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(dt);
         },
 
         formatTimestamp: function (ts) {
           if (!ts) return 'Never';
           var d = new Date(ts);
           if (isNaN(d.getTime())) return 'Unknown';
-          return new Intl.DateTimeFormat(undefined, {
+          return new Intl.DateTimeFormat(this.getLocale(), {
             year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
           }).format(d);
+        },
+
+        weekdayLabels: function (firstDow) {
+          // 2024-01-07 is Sunday (UTC day 0), 2024-01-08 is Monday (UTC day 1)
+          var baseDay = firstDow === 1 ? 8 : 7;
+          var fmt = new Intl.DateTimeFormat(this.getLocale(), { weekday: 'short', timeZone: 'UTC' });
+          var out = [];
+          for (var i = 0; i < 7; i++) {
+            out.push(fmt.format(new Date(Date.UTC(2024, 0, baseDay + i))));
+          }
+          return out;
         }
       };
 
@@ -1318,6 +1845,81 @@
         return svg;
       }
 
+      function svgDropIcon(color, size) {
+        var s = size || 12;
+        var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('width', String(s));
+        svg.setAttribute('height', String(s));
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('aria-hidden', 'true');
+        var p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        p.setAttribute('d', 'M12 2.5C12 2.5 6 10.2 6 15a6 6 0 0 0 12 0c0-4.8-6-12.5-6-12.5z');
+        p.setAttribute('fill', color || 'currentColor');
+        svg.appendChild(p);
+        return svg;
+      }
+
+      function svgEggIcon(fillColor, strokeColor, size) {
+        var s = size || 13;
+        var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('width', String(s));
+        svg.setAttribute('height', String(s));
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('aria-hidden', 'true');
+        var p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        p.setAttribute('d', 'M12 3C8.2 3 5.5 9.4 5.5 14.3A6.5 6.5 0 0 0 12 21a6.5 6.5 0 0 0 6.5-6.7C18.5 9.4 15.8 3 12 3z');
+        p.setAttribute('fill', fillColor || '#FFFFFF');
+        if (strokeColor) {
+          p.setAttribute('stroke', strokeColor);
+          p.setAttribute('stroke-width', '1.8');
+        }
+        svg.appendChild(p);
+        return svg;
+      }
+
+      function svgFertileIcon(color, size) {
+        var s = size || 12;
+        var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('width', String(s));
+        svg.setAttribute('height', String(s));
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('fill', 'none');
+        svg.setAttribute('stroke', color || 'currentColor');
+        svg.setAttribute('stroke-width', '2.2');
+        svg.setAttribute('stroke-linecap', 'round');
+        svg.setAttribute('stroke-linejoin', 'round');
+        svg.setAttribute('aria-hidden', 'true');
+        var p1 = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        p1.setAttribute('d', 'M12 20V10');
+        var p2 = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        p2.setAttribute('d', 'M12 13c-3.8 0-6-2.4-6-6 3.5 0 6 2 6 6z');
+        p2.setAttribute('fill', color || 'currentColor');
+        var p3 = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        p3.setAttribute('d', 'M12 11c0-3.8 2.4-6 6-6 0 3.5-2.2 6-6 6z');
+        p3.setAttribute('fill', color || 'currentColor');
+        svg.appendChild(p1); svg.appendChild(p2); svg.appendChild(p3);
+        return svg;
+      }
+
+      function svgPillIcon(color, size) {
+        var s = size || 11;
+        var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('width', String(s));
+        svg.setAttribute('height', String(s));
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('fill', 'none');
+        svg.setAttribute('stroke', color || 'currentColor');
+        svg.setAttribute('stroke-width', '2.2');
+        svg.setAttribute('stroke-linecap', 'round');
+        svg.setAttribute('aria-hidden', 'true');
+        var p1 = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+        p1.setAttribute('x', '4'); p1.setAttribute('y', '7'); p1.setAttribute('width', '16'); p1.setAttribute('height', '10'); p1.setAttribute('rx', '5');
+        var p2 = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        p2.setAttribute('d', 'M12 7v10');
+        svg.appendChild(p1); svg.appendChild(p2);
+        return svg;
+      }
+
       function showToast(msg, isError) {
         var host = document.getElementById('toast-host');
         if (!host) return;
@@ -1346,6 +1948,8 @@
           appVersion: APP_VERSION,
           lastUpdated: new Date().toISOString(),
           settings: {
+            userName: '',
+            language: 'en',
             cycleLength: 28,
             periodLength: 5,
             lutealLength: 14,
@@ -1360,6 +1964,18 @@
             lastBackupDate: null,
             lastSuccessfulSave: null,
             browserNotifications: false,
+            popupReminders: {
+              fertile: true,
+              periodStart: true,
+              ovulation: true,
+              pill: true
+            },
+            pillTracker: {
+              enabled: false,
+              packType: '21_7',
+              packStartDate: null,
+              pillName: ''
+            },
             pinLock: {
               enabled: false,
               salt: null,
@@ -1373,6 +1989,7 @@
           symptoms: [],
           moods: [],
           events: [],
+          pillLogs: [],
           pregnancy: {
             active: false,
             lmpDate: null,
@@ -1401,7 +2018,7 @@
         if (!raw || typeof raw !== 'object') return base;
         if (raw.settings && typeof raw.settings === 'object') Object.assign(base.settings, raw.settings);
         [
-          'periods', 'dailyLogs', 'symptoms', 'moods', 'events', 'reminders',
+          'periods', 'dailyLogs', 'symptoms', 'moods', 'events', 'pillLogs', 'reminders',
           'customSymptoms', 'temperatureRecords', 'ovulationTests', 'pregnancyTests', 'cycleHistory', 'backups'
         ].forEach(function (k) {
           if (Array.isArray(raw[k])) base[k] = raw[k];
@@ -1455,6 +2072,8 @@
 
         if (working.settings && typeof working.settings === 'object') {
           var s = working.settings;
+          if (typeof s.userName === 'string') clean.settings.userName = s.userName.slice(0, 60);
+          if (typeof s.language === 'string' && I18N[s.language]) clean.settings.language = s.language;
           if (typeof s.cycleLength === 'number' && s.cycleLength >= 18 && s.cycleLength <= 60) clean.settings.cycleLength = Math.round(s.cycleLength);
           if (typeof s.periodLength === 'number' && s.periodLength >= 1 && s.periodLength <= 15) clean.settings.periodLength = Math.round(s.periodLength);
           if (typeof s.lutealLength === 'number' && s.lutealLength >= 8 && s.lutealLength <= 20) clean.settings.lutealLength = Math.round(s.lutealLength);
@@ -1469,6 +2088,22 @@
           if (typeof s.lastBackupDate === 'string' && !isNaN(Date.parse(s.lastBackupDate))) clean.settings.lastBackupDate = s.lastBackupDate;
           if (typeof s.lastSuccessfulSave === 'string' && !isNaN(Date.parse(s.lastSuccessfulSave))) clean.settings.lastSuccessfulSave = s.lastSuccessfulSave;
           if (typeof s.browserNotifications === 'boolean') clean.settings.browserNotifications = s.browserNotifications;
+          if (s.popupReminders && typeof s.popupReminders === 'object') {
+            clean.settings.popupReminders = {
+              fertile: s.popupReminders.fertile !== undefined ? Boolean(s.popupReminders.fertile) : true,
+              periodStart: s.popupReminders.periodStart !== undefined ? Boolean(s.popupReminders.periodStart) : true,
+              ovulation: s.popupReminders.ovulation !== undefined ? Boolean(s.popupReminders.ovulation) : true,
+              pill: s.popupReminders.pill !== undefined ? Boolean(s.popupReminders.pill) : true
+            };
+          }
+          if (s.pillTracker && typeof s.pillTracker === 'object') {
+            clean.settings.pillTracker = {
+              enabled: Boolean(s.pillTracker.enabled),
+              packType: ['21_7', '24_4', '28_daily'].indexOf(s.pillTracker.packType) >= 0 ? s.pillTracker.packType : '21_7',
+              packStartDate: DateUtil.isValidISO(s.pillTracker.packStartDate) ? s.pillTracker.packStartDate : null,
+              pillName: typeof s.pillTracker.pillName === 'string' ? s.pillTracker.pillName.slice(0, 60) : ''
+            };
+          }
           if (s.pinLock && typeof s.pinLock === 'object') {
             clean.settings.pinLock = {
               enabled: Boolean(s.pinLock.enabled && s.pinLock.salt && s.pinLock.verifier),
@@ -1654,6 +2289,22 @@
               daysBefore: typeof r.daysBefore === 'number' ? Math.max(0, Math.round(r.daysBefore)) : 1,
               time: typeof r.time === 'string' ? r.time : '09:00',
               enabled: typeof r.enabled === 'boolean' ? r.enabled : true,
+              updatedAt: typeof r.updatedAt === 'string' ? r.updatedAt : new Date().toISOString()
+            }
+          };
+        });
+
+        clean.pillLogs = checkArr('pillLogs', function (r) {
+          if (!r || typeof r !== 'object' || !DateUtil.isValidISO(r.date)) return { ok: false, error: 'Invalid pill date' };
+          var st = ['taken', 'missed', 'placebo'].indexOf(r.status) >= 0 ? r.status : 'taken';
+          return {
+            ok: true,
+            record: {
+              id: typeof r.id === 'string' && r.id ? r.id : generateId('pill'),
+              date: r.date,
+              status: st,
+              time: typeof r.time === 'string' ? r.time : '',
+              notes: typeof r.notes === 'string' ? r.notes : '',
               updatedAt: typeof r.updatedAt === 'string' ? r.updatedAt : new Date().toISOString()
             }
           };
@@ -1978,6 +2629,7 @@
           merged.symptoms = mergeArr(merged.symptoms, inc.symptoms, function (r) { return r.date + '|' + r.symptomId; });
           merged.moods = mergeArr(merged.moods, inc.moods, function (r) { return r.date; });
           merged.events = mergeArr(merged.events, inc.events, function (r) { return r.date + '|' + r.title; });
+          merged.pillLogs = mergeArr(merged.pillLogs || [], inc.pillLogs || [], function (r) { return r.date; });
           merged.temperatureRecords = mergeArr(merged.temperatureRecords, inc.temperatureRecords, function (r) { return r.date; });
           merged.ovulationTests = mergeArr(merged.ovulationTests, inc.ovulationTests, function (r) { return r.date; });
           merged.pregnancyTests = mergeArr(merged.pregnancyTests, inc.pregnancyTests, function (r) { return r.date; });
@@ -2082,10 +2734,10 @@
               startDate: null, endDate: null,
               ovulationDate: currOv,
               fertileStart: DateUtil.addDays(currOv, -5),
-              fertileEnd: currOv
+              fertileEnd: DateUtil.addDays(currOv, 1)
             });
 
-            for (var c = 0; c < 6; c++) {
+            for (var c = 0; c < 12; c++) {
               var ps = DateUtil.addDays(nextPeriodStart, c * medianCycle);
               var pe = DateUtil.addDays(ps, avgPeriod - 1);
               var ov = DateUtil.addDays(ps, -state.settings.lutealLength);
@@ -2093,7 +2745,7 @@
                 startDate: ps, endDate: pe,
                 ovulationDate: ov,
                 fertileStart: DateUtil.addDays(ov, -5),
-                fertileEnd: ov
+                fertileEnd: DateUtil.addDays(ov, 1)
               });
             }
           }
@@ -2179,6 +2831,7 @@
           }
           if (!lmp || !due) return null;
           var totalDays = Math.max(0, DateUtil.diffDays(lmp, todayISO));
+          var sinceOvulationDays = preg.conceptionDate ? Math.max(0, DateUtil.diffDays(preg.conceptionDate, todayISO)) : Math.max(0, totalDays - 14);
           var weeks = Math.floor(totalDays / 7);
           var days = totalDays % 7;
           var daysLeft = DateUtil.diffDays(todayISO, due);
@@ -2186,14 +2839,91 @@
           var trimester = weeks < 13 ? 'First trimester' : (weeks < 28 ? 'Second trimester' : 'Third trimester');
           var pct = Math.max(0, Math.min(100, Math.round((totalDays / 280) * 100)));
           return {
-            lmpDate: lmp, dueDate: due, isConfirmed: Boolean(preg.dueDateConfirmed),
-            totalDays: totalDays, weeks: weeks, days: days, daysLeft: daysLeft, weeksLeft: weeksLeft,
+            lmpDate: lmp, conceptionDate: preg.conceptionDate || DateUtil.addDays(lmp, 14), dueDate: due, isConfirmed: Boolean(preg.dueDateConfirmed),
+            totalDays: totalDays, sinceOvulationDays: sinceOvulationDays, weeks: weeks, days: days, daysLeft: daysLeft, weeksLeft: weeksLeft,
             trimester: trimester, pct: pct
           };
+        },
+
+        findLastOvulationOnOrBefore: function (state, analysis, isoDate) {
+          var latestPosLh = null;
+          (state.ovulationTests || []).forEach(function (test) {
+            if (test.result === 'positive' && test.date <= isoDate) {
+              if (!latestPosLh || test.date > latestPosLh) latestPosLh = test.date;
+            }
+          });
+          if (latestPosLh && DateUtil.diffDays(latestPosLh, isoDate) <= 60) {
+            var estFromLh = DateUtil.addDays(latestPosLh, 1);
+            return estFromLh <= isoDate ? estFromLh : latestPosLh;
+          }
+
+          var bestOv = null;
+          (analysis.history || []).forEach(function (h) {
+            if (h.cycleLength !== null && h.estimatedOvulationDate && h.estimatedOvulationDate <= isoDate) {
+              if (!bestOv || h.estimatedOvulationDate > bestOv) bestOv = h.estimatedOvulationDate;
+            }
+          });
+          if (analysis.nextPeriodStart && analysis.medianCycle && analysis.latest) {
+            var anchor = analysis.nextPeriodStart;
+            var cycleLen = analysis.medianCycle;
+            var luteal = state.settings.lutealLength || 14;
+            var diff = DateUtil.diffDays(anchor, isoDate);
+            var minK = Math.min(0, Math.floor(DateUtil.diffDays(anchor, analysis.latest.startDate) / cycleLen));
+            var maxK = Math.max(0, Math.floor(diff / cycleLen) + 2);
+            for (var k = minK; k <= maxK; k++) {
+              var ovK = DateUtil.addDays(anchor, k * cycleLen - luteal);
+              if (ovK >= analysis.latest.startDate && ovK <= isoDate && (!bestOv || ovK > bestOv)) bestOv = ovK;
+            }
+          }
+          return bestOv || DateUtil.addDays(isoDate, -14);
+        }
+      };
+
+      var PillEngine = {
+        getPackMeta: function (packType) {
+          if (packType === '24_4') return { total: 28, active: 24, label: '24 active + 4 placebo' };
+          if (packType === '28_daily') return { total: 28, active: 28, label: '28 continuous daily' };
+          return { total: 28, active: 21, label: '21 active + 7 break' };
+        },
+        getLog: function (state, isoDate) {
+          return (state.pillLogs || []).find(function (p) { return p.date === isoDate; }) || null;
+        },
+        getDayInPack: function (state, isoDate) {
+          var cfg = state.settings.pillTracker || {};
+          if (!cfg.enabled || !cfg.packStartDate) return null;
+          var meta = this.getPackMeta(cfg.packType);
+          var diff = DateUtil.diffDays(cfg.packStartDate, isoDate);
+          if (diff < 0) return null;
+          var day = (diff % meta.total) + 1;
+          return { day: day, total: meta.total, activeDays: meta.active, isPlaceboPhase: day > meta.active };
         }
       };
 
       var CalendarEngine = {
+        getNearestOvulationForDate: function (state, analysis, isoDate) {
+          var candidates = [];
+          (analysis.history || []).forEach(function (h) {
+            if (h.cycleLength !== null && h.estimatedOvulationDate) candidates.push(h.estimatedOvulationDate);
+          });
+          if (analysis.nextPeriodStart && analysis.medianCycle && analysis.latest) {
+            var anchor = analysis.nextPeriodStart;
+            var cycleLen = analysis.medianCycle;
+            var luteal = state.settings.lutealLength || 14;
+            var diff = DateUtil.diffDays(anchor, isoDate);
+            var baseK = Math.floor(diff / cycleLen);
+            for (var k = baseK - 1; k <= baseK + 2; k++) {
+              var ovC = DateUtil.addDays(anchor, k * cycleLen - luteal);
+              if (ovC >= analysis.latest.startDate) candidates.push(ovC);
+            }
+          }
+          var best = null, bestAbs = 999999;
+          candidates.forEach(function (ov) {
+            var abs = Math.abs(DateUtil.diffDays(ov, isoDate));
+            if (abs < bestAbs) { bestAbs = abs; best = ov; }
+          });
+          return best;
+        },
+
         getDayStatus: function (state, analysis, isoDate) {
           var isPeriod = false, isPredictedPeriod = false, isFertile = false, isOvulation = false;
           var history = analysis.history || [];
@@ -2203,15 +2933,67 @@
               break;
             }
           }
-          if (!isPeriod && !(state.settings.pregnancyMode && state.pregnancy.active)) {
-            for (var j = 0; j < analysis.predictedCycles.length; j++) {
-              var pc = analysis.predictedCycles[j];
-              if (pc.startDate && pc.endDate && isoDate >= pc.startDate && isoDate <= pc.endDate) isPredictedPeriod = true;
-              if (pc.ovulationDate && isoDate === pc.ovulationDate) isOvulation = true;
-              if (pc.fertileStart && pc.fertileEnd && isoDate >= pc.fertileStart && isoDate <= pc.fertileEnd) isFertile = true;
+          if (!isPeriod && !(state.settings.pregnancyMode && state.pregnancy.active) && analysis.latest && analysis.nextPeriodStart) {
+            var anchor = analysis.nextPeriodStart;
+            var cycleLen = analysis.medianCycle || state.settings.cycleLength || 28;
+            var periodLen = analysis.avgPeriod || state.settings.periodLength || 5;
+            var luteal = state.settings.lutealLength || 14;
+
+            // Recorded completed cycles' ovulation/fertile window (-5/+1d around ovulation)
+            for (var hIdx = 0; hIdx < history.length; hIdx++) {
+              var h = history[hIdx];
+              if (h.cycleLength !== null && h.estimatedOvulationDate && h.estimatedOvulationDate >= h.startDate) {
+                if (isoDate === h.estimatedOvulationDate) isOvulation = true;
+                if (isoDate >= DateUtil.addDays(h.estimatedOvulationDate, -5) && isoDate <= DateUtil.addDays(h.estimatedOvulationDate, 1)) {
+                  isFertile = true;
+                }
+              }
+            }
+
+            // Indefinite modular cycle projections from latest period forward (never capped)
+            var diff = DateUtil.diffDays(anchor, isoDate);
+            var baseC = Math.floor(diff / cycleLen);
+            for (var c = baseC; c <= baseC + 1; c++) {
+              var ps = DateUtil.addDays(anchor, c * cycleLen);
+              var pe = DateUtil.addDays(ps, periodLen - 1);
+              if (ps > analysis.latest.startDate && isoDate >= ps && isoDate <= pe) {
+                isPredictedPeriod = true;
+              }
+
+              var ov = DateUtil.addDays(ps, -luteal);
+              if (ov >= analysis.latest.startDate) {
+                if (isoDate === ov) isOvulation = true;
+                if (isoDate >= DateUtil.addDays(ov, -5) && isoDate <= DateUtil.addDays(ov, 1)) isFertile = true;
+              }
             }
           }
           return { isPeriod: isPeriod, isPredictedPeriod: isPredictedPeriod, isFertile: isFertile, isOvulation: isOvulation };
+        },
+
+        getPregnancyChance: function (state, analysis, isoDate) {
+          if (state.settings.pregnancyMode && state.pregnancy.active) {
+            return { level: 'low', label: t('chance_low') };
+          }
+          var st = this.getDayStatus(state, analysis, isoDate);
+          if (st.isPeriod || st.isPredictedPeriod) {
+            return { level: 'low', label: t('chance_low') };
+          }
+          var posLhTodayOrYest = (state.ovulationTests || []).some(function (test) {
+            if (test.result !== 'positive') return false;
+            var d = DateUtil.diffDays(test.date, isoDate);
+            return d >= 0 && d <= 2;
+          });
+          if (posLhTodayOrYest || st.isOvulation) {
+            return { level: 'high', label: t('chance_high') };
+          }
+          var ov = this.getNearestOvulationForDate(state, analysis, isoDate);
+          if (ov) {
+            var delta = DateUtil.diffDays(ov, isoDate);
+            if (delta >= -2 && delta <= 0) return { level: 'high', label: t('chance_high') };
+            if ((delta >= -5 && delta <= -3) || delta === 1) return { level: 'medium', label: t('chance_medium') };
+          }
+          if (st.isFertile) return { level: 'medium', label: t('chance_medium') };
+          return { level: 'low', label: t('chance_low') };
         },
 
         getEventsForDate: function (state, isoDate) {
@@ -2362,7 +3144,8 @@
         kickCount: 0,
         kickStartMs: null,
         contractionStartMs: null,
-        onboardingStep: 0
+        onboardingStep: 0,
+        shownReminderDates: {}
       };
 
       function getActiveState() {
@@ -2399,17 +3182,20 @@
       }
 
       var Overlay = {
-        openSheet: function (title, contentNode, footerBtns) {
+        openSheet: function (title, contentNode, footerBtns, headerExtra) {
           var root = document.getElementById('overlay-root');
           var panel = document.getElementById('overlay-panel');
           root.className = 'overlay-backdrop';
           panel.className = 'bottom-sheet';
           clearEl(panel);
           panel.appendChild(el('div', { className: 'sheet-handle' }));
-          var closeBtn = el('button', { type: 'button', className: 'btn btn-soft btn-sm', textContent: 'Done', onclick: function () { Overlay.close(); } });
+          var closeBtn = el('button', { type: 'button', className: 'btn btn-soft btn-sm', textContent: t('done'), onclick: function () { Overlay.close(); } });
           panel.appendChild(el('div', { className: 'card-title-row' }, [
-            el('h2', { className: 'card-heading', textContent: title }),
-            closeBtn
+            el('h2', { className: 'card-heading', style: 'flex:1; min-width:150px;', textContent: title }),
+            el('div', { style: 'display:flex; align-items:center; gap:8px; flex-wrap:nowrap; margin-left:auto;' }, [
+              headerExtra || null,
+              closeBtn
+            ])
           ]));
           panel.appendChild(contentNode);
           if (footerBtns && footerBtns.length) {
@@ -2423,7 +3209,7 @@
           root.className = 'overlay-backdrop center';
           panel.className = 'modal-dialog';
           clearEl(panel);
-          var closeBtn = el('button', { type: 'button', className: 'btn btn-soft btn-sm', textContent: 'Close', onclick: function () { Overlay.close(); } });
+          var closeBtn = el('button', { type: 'button', className: 'btn btn-soft btn-sm', textContent: t('close'), onclick: function () { Overlay.close(); } });
           panel.appendChild(el('div', { className: 'card-title-row' }, [
             el('h2', { className: 'card-heading', textContent: title }),
             closeBtn
@@ -2556,14 +3342,17 @@
 
         ctx.clearRect(0, 0, w, h);
         var completed = analysis.history.filter(function (c) { return c.cycleLength !== null && c.cycleLength >= 15 && c.cycleLength <= 70; }).slice(-8);
-        if (!completed.length) {
+        var entries = completed.length > 0 ? completed : (analysis.history.length > 0 ? analysis.history.slice(-1).map(function (c) {
+          return { startDate: c.startDate, periodLength: c.periodLength, cycleLength: analysis.medianCycle, estimatedOnly: true };
+        }) : []);
+        if (!entries.length) {
           ctx.fillStyle = textSec;
           ctx.font = '13px sans-serif';
           ctx.textAlign = 'center';
-          ctx.fillText('Log at least two period start dates to see cycle length trends.', w / 2, h / 2);
+          ctx.fillText('Log a period start date to view graphical cycle & period stats.', w / 2, h / 2);
           return;
         }
-        var maxV = Math.max(36, Math.max.apply(null, completed.map(function (c) { return c.cycleLength; })) + 4);
+        var maxV = Math.max(36, Math.max.apply(null, entries.map(function (c) { return c.cycleLength; })) + 4);
         var padL = 36, padR = 14, padT = 18, padB = 30;
         var pw = w - padL - padR, ph = h - padT - padB;
 
@@ -2578,15 +3367,15 @@
           ctx.fillText(v + 'd', padL - 5, y + 4);
         });
 
-        var slotW = pw / completed.length;
-        var barW = Math.min(28, Math.max(12, slotW * 0.5));
-        completed.forEach(function (c, idx) {
+        var slotW = pw / entries.length;
+        var barW = Math.min(34, Math.max(14, slotW * 0.45));
+        entries.forEach(function (c, idx) {
           var x = padL + idx * slotW + (slotW - barW) / 2;
           var ch = (c.cycleLength / maxV) * ph;
           var pd = (Math.min(c.periodLength, c.cycleLength) / maxV) * ph;
 
           ctx.fillStyle = primary;
-          ctx.globalAlpha = 0.28;
+          ctx.globalAlpha = c.estimatedOnly ? 0.16 : 0.30;
           ctx.beginPath();
           ctx.roundRect ? ctx.roundRect(x, padT + ph - ch, barW, ch, 6) : ctx.rect(x, padT + ph - ch, barW, ch);
           ctx.fill();
@@ -2600,7 +3389,7 @@
           ctx.fillStyle = textSec;
           ctx.font = '10px monospace';
           ctx.textAlign = 'center';
-          ctx.fillText(String(c.cycleLength), x + barW / 2, padT + ph - ch - 5);
+          ctx.fillText((c.estimatedOnly ? '~' : '') + c.cycleLength + 'd', x + barW / 2, padT + ph - ch - 5);
           ctx.fillText(c.startDate.slice(5), x + barW / 2, h - 8);
         });
       }
@@ -2620,16 +3409,15 @@
         for (var d = 1; d <= daysCount; d++) cells.push({ iso: DateUtil.fromParts(parts.year, parts.month, d), outside: false });
         while (cells.length % 7 !== 0) cells.push({ iso: DateUtil.addDays(cells[cells.length - 1].iso, 1), outside: true });
 
-        var symSet = {}, pregMilestones = {};
+        var symSet = {}, pregMilestones = {}, pillMap = {};
         state.symptoms.forEach(function (s) { symSet[s.date] = true; });
+        (state.pillLogs || []).forEach(function (p) { pillMap[p.date] = p.status; });
         if (state.pregnancy && state.pregnancy.dueDate) pregMilestones[state.pregnancy.dueDate] = true;
         if (state.pregnancy && state.pregnancy.appointments) {
           state.pregnancy.appointments.forEach(function (a) { pregMilestones[a.date] = true; });
         }
 
-        var wdLabels = firstDow === 1
-          ? ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
-          : ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+        var wdLabels = DateUtil.weekdayLabels(firstDow);
 
         return el('div', null, [
           el('div', { className: 'cal-weekdays' }, wdLabels.map(function (w) {
@@ -2641,6 +3429,7 @@
             var hasPreg = pregMilestones[c.iso] || evs.some(function (e) { return e.category === 'pregnancy'; });
             var hasPersonal = evs.some(function (e) { return e.category !== 'pregnancy'; });
             var hasSym = Boolean(symSet[c.iso]);
+            var pillStatus = pillMap[c.iso] || null;
 
             var cls = 'cal-day-btn';
             if (c.outside) cls += ' outside';
@@ -2652,6 +3441,25 @@
             else if (st.isFertile) cls += ' is-fertile';
             else if (hasPreg) cls += ' is-preg-milestone';
 
+            var iconRow = el('div', { className: 'cal-day-icon-row' });
+            if (st.isPeriod) {
+              iconRow.appendChild(svgDropIcon('#FFFFFF', 12));
+            } else if (st.isPredictedPeriod) {
+              iconRow.appendChild(svgDropIcon('var(--period-pink)', 12));
+            } else if (st.isOvulation) {
+              iconRow.appendChild(svgEggIcon('#FFFFFF', 'var(--ovulation-yellow)', 13));
+              iconRow.appendChild(el('span', { className: 'cal-egg-life', textContent: t('egg_lifespan_short') }));
+            } else if (st.isFertile) {
+              iconRow.appendChild(svgFertileIcon('var(--fertile-green)', 12));
+            }
+
+            if (pillStatus) {
+              iconRow.appendChild(svgPillIcon(
+                (st.isPeriod || st.isOvulation) ? '#FFFFFF' : (pillStatus === 'missed' ? 'var(--warn)' : 'var(--fertile-green)'),
+                10
+              ));
+            }
+
             var dots = el('div', { className: 'cal-dots' });
             if (hasPersonal) dots.appendChild(el('span', { className: 'cal-dot cal-dot-event', title: 'Personal event' }));
             if (hasSym) dots.appendChild(el('span', { className: 'cal-dot cal-dot-sym', title: 'Logged symptom' }));
@@ -2660,6 +3468,7 @@
             return el('button', {
               type: 'button',
               className: cls,
+              title: st.isOvulation ? (t('ovulation') + ' · ' + t('egg_lifespan')) : undefined,
               'aria-label': DateUtil.formatLong(c.iso),
               onclick: function () {
                 ui.selectedDate = c.iso;
@@ -2667,17 +3476,34 @@
                 if (opts && opts.onSelect) opts.onSelect(c.iso);
               }
             }, [
-              el('span', { className: 'tabular', style: 'font-size:13px; font-weight:600;', textContent: String(DateUtil.parseParts(c.iso).day) }),
-              dots
+              el('span', { className: 'tabular', style: 'font-size:13px; font-weight:600; line-height:1.1;', textContent: String(DateUtil.parseParts(c.iso).day) }),
+              iconRow,
+              (hasPersonal || hasSym || hasPreg) ? dots : null
             ]);
           })),
           el('div', { className: 'cal-legend' }, [
-            el('span', { className: 'legend-chip' }, [el('span', { className: 'legend-dot', style: 'background:var(--period-pink);' }), 'Period']),
-            el('span', { className: 'legend-chip' }, [el('span', { className: 'legend-dot', style: 'background:var(--period-light); border:1.5px dashed var(--period-pink);' }), 'Predicted']),
-            el('span', { className: 'legend-chip' }, [el('span', { className: 'legend-dot', style: 'background:var(--fertile-light); border:1px solid var(--fertile-green);' }), 'Fertile']),
-            el('span', { className: 'legend-chip' }, [el('span', { className: 'legend-dot', style: 'background:var(--ovulation-green);' }), 'Ovulation']),
-            el('span', { className: 'legend-chip' }, [el('span', { className: 'legend-dot', style: 'background:var(--event-blue);' }), 'Events']),
-            el('span', { className: 'legend-chip' }, [el('span', { className: 'legend-dot', style: 'background:var(--primary);' }), 'Symptoms'])
+            el('span', { className: 'legend-chip' }, [
+              el('span', { className: 'legend-icon-badge', style: 'background:var(--period-pink);' }, [svgDropIcon('#FFFFFF', 12)]),
+              t('period')
+            ]),
+            el('span', { className: 'legend-chip' }, [
+              el('span', { className: 'legend-icon-badge', style: 'background:var(--period-light); border:1.5px dashed var(--period-pink);' }, [svgDropIcon('var(--period-pink)', 12)]),
+              t('predicted')
+            ]),
+            el('span', { className: 'legend-chip' }, [
+              el('span', { className: 'legend-icon-badge', style: 'background:var(--fertile-light); border:1px solid var(--fertile-green);' }, [svgFertileIcon('var(--fertile-green)', 12)]),
+              t('fertile') + ' (-5/+1d)'
+            ]),
+            el('span', { className: 'legend-chip' }, [
+              el('span', { className: 'legend-icon-badge', style: 'background:var(--ovulation-green); border:1px solid var(--ovulation-yellow);' }, [svgEggIcon('#FFFFFF', 'var(--ovulation-yellow)', 12)]),
+              t('ovulation') + ' (' + t('egg_lifespan_short') + ')'
+            ]),
+            el('span', { className: 'legend-chip' }, [el('span', { className: 'legend-dot', style: 'background:var(--event-blue);' }), t('events')]),
+            el('span', { className: 'legend-chip' }, [el('span', { className: 'legend-dot', style: 'background:var(--primary);' }), t('symptoms')]),
+            (state.settings.pillTracker && state.settings.pillTracker.enabled) ? el('span', { className: 'legend-chip' }, [
+              el('span', { className: 'legend-icon-badge', style: 'background:var(--lavender-light); border:1px solid var(--primary);' }, [svgPillIcon('var(--primary-text)', 11)]),
+              t('pill_tracker')
+            ]) : null
           ])
         ]);
       }
@@ -2687,11 +3513,13 @@
         var state = getActiveState();
         var analysis = CycleEngine.analyze(state);
         var st = CalendarEngine.getDayStatus(state, analysis, isoDate);
+        var chance = CalendarEngine.getPregnancyChance(state, analysis, isoDate);
         var daily = state.dailyLogs.find(function (d) { return d.date === isoDate; }) || { flow: 'none', cervicalMucus: 'none', intimacy: 'none', notes: '' };
         var syms = state.symptoms.filter(function (s) { return s.date === isoDate; });
         var mood = state.moods.find(function (m) { return m.date === isoDate; });
         var bbt = state.temperatureRecords.find(function (t) { return t.date === isoDate; });
         var evs = CalendarEngine.getEventsForDate(state, isoDate);
+        var pillLog = PillEngine.getLog(state, isoDate);
 
         var cycleDayText = '—';
         var matchingCycle = analysis.history.slice().reverse().find(function (h) { return isoDate >= h.startDate; });
@@ -2699,27 +3527,85 @@
           cycleDayText = 'Day ' + (DateUtil.diffDays(matchingCycle.startDate, isoDate) + 1);
         }
 
-        var statusLabel = st.isPeriod ? 'Recorded period'
-          : st.isPredictedPeriod ? 'Predicted period'
-          : st.isOvulation ? 'Estimated ovulation'
-          : st.isFertile ? 'Estimated fertile window'
+        var statusLabel = st.isPeriod ? t('period')
+          : st.isPredictedPeriod ? t('predicted')
+          : st.isOvulation ? (t('ovulation') + ' · ' + t('egg_lifespan'))
+          : st.isFertile ? t('fertile')
           : 'Regular cycle day';
 
+        var chanceBadge = el('span', {
+          className: 'chance-badge chance-' + chance.level,
+          title: t('chance_prefix') + ': ' + chance.label
+        }, [
+          el('span', { className: 'chance-dot', 'aria-hidden': 'true' }),
+          el('span', { textContent: chance.label })
+        ]);
+
+        var pillEnabled = Boolean(state.settings.pillTracker && state.settings.pillTracker.enabled);
+
         var body = el('div', { style: 'display:flex; flex-direction:column; gap:14px;' }, [
-          el('div', { className: 'notice', style: 'display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;' }, [
+          el('div', { className: 'notice', style: 'display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;' }, [
             el('div', null, [
               el('div', { style: 'font-weight:700;', textContent: DateUtil.formatDate(isoDate, state.settings.dateFormat) + ' · ' + cycleDayText }),
               el('div', { className: 'field-help', textContent: statusLabel })
             ]),
-            el('div', { style: 'display:flex; gap:6px;' }, [
+            el('div', { style: 'display:flex; gap:6px; flex-wrap:wrap;' }, [
               el('button', {
                 type: 'button',
                 className: 'btn btn-soft btn-sm',
-                textContent: st.isPeriod ? 'Edit Period' : 'Log Period Start',
+                textContent: st.isPeriod ? t('edit_period') : t('log_period_start'),
                 onclick: function () { openQuickLogSheet('period', isoDate); }
+              }),
+              el('button', {
+                type: 'button',
+                className: 'btn btn-outline btn-sm',
+                style: 'border-color:var(--pregnancy-pink); color:var(--period-pink-deep);',
+                textContent: '🤰 ' + t('im_pregnant'),
+                onclick: function () {
+                  var ovDate = PregnancyEngine.findLastOvulationOnOrBefore(state, analysis, isoDate);
+                  var lmp = DateUtil.addDays(ovDate, -14);
+                  var due = DateUtil.addDays(lmp, 280);
+                  mutateState(function (d) {
+                    d.pregnancy.active = true;
+                    d.settings.pregnancyMode = true;
+                    d.pregnancy.conceptionDate = ovDate;
+                    d.pregnancy.lmpDate = lmp;
+                    d.pregnancy.dueDate = due;
+                    d.pregnancy.dueDateConfirmed = false;
+                  }, t('im_pregnant') + ' — ' + DateUtil.formatDate(ovDate, state.settings.dateFormat));
+                  Overlay.close();
+                }
               })
             ])
           ]),
+
+          pillEnabled ? el('div', { className: 'notice', style: 'display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; background:var(--lavender-light);' }, [
+            el('div', { style: 'display:flex; align-items:center; gap:8px;' }, [
+              svgPillIcon('var(--primary-text)', 16),
+              el('div', null, [
+                el('div', { style: 'font-weight:700; font-size:13px;', textContent: t('pill_tracker') }),
+                el('div', { className: 'field-help', textContent: pillLog ? pillLog.status.toUpperCase() : 'Not logged for this date' })
+              ])
+            ]),
+            el('div', { style: 'display:flex; gap:6px;' }, ['taken', 'missed', 'placebo'].map(function (pst) {
+              var active = pillLog && pillLog.status === pst;
+              return el('button', {
+                type: 'button',
+                className: 'btn btn-sm ' + (active ? 'btn-primary' : 'btn-outline'),
+                textContent: t('pill_' + pst),
+                onclick: function () {
+                  mutateState(function (d) {
+                    d.pillLogs = d.pillLogs || [];
+                    var idx = d.pillLogs.findIndex(function (x) { return x.date === isoDate; });
+                    if (idx >= 0 && d.pillLogs[idx].status === pst) d.pillLogs.splice(idx, 1);
+                    else if (idx >= 0) { d.pillLogs[idx].status = pst; d.pillLogs[idx].updatedAt = new Date().toISOString(); }
+                    else d.pillLogs.push({ id: generateId('pill'), date: isoDate, status: pst, time: '', notes: '', updatedAt: new Date().toISOString() });
+                  }, t('pill_' + pst));
+                  openDayDetailsSheet(isoDate);
+                }
+              });
+            }))
+          ]) : null,
 
           el('div', { className: 'quick-grid' }, [
             { id: 'period', label: 'Period / Flow', val: daily.flow !== 'none' ? daily.flow : (st.isPeriod ? 'Logged' : 'Add') },
@@ -2768,7 +3654,7 @@
           daily.notes ? el('div', { className: 'notice', textContent: 'Note: ' + daily.notes }) : null
         ]);
 
-        Overlay.openSheet(DateUtil.formatLong(isoDate), body);
+        Overlay.openSheet(DateUtil.formatLong(isoDate), body, null, chanceBadge);
       }
 
       function openQuickLogSheet(kind, isoDate) {
@@ -3108,19 +3994,20 @@
         if (state.settings.pregnancyMode && state.pregnancy.active && preg) {
           mainCard = el('section', { className: 'card-pregnancy anim-enter' }, [
             el('div', { className: 'kicker', textContent: 'PREGNANCY JOURNEY' }),
-            el('div', { className: 'cycle-day-big tabular', textContent: 'Week ' + preg.weeks + ' + Day ' + preg.days }),
-            el('div', { style: 'font-weight:600; margin-bottom:6px;', textContent: preg.trimester + ' · Approximately ' + preg.weeksLeft + ' weeks to go' }),
-            el('div', { className: 'field-help', textContent: (preg.isConfirmed ? 'Medically confirmed due date: ' : 'Estimated due date: ') + DateUtil.formatDate(preg.dueDate, state.settings.dateFormat) }),
+            el('div', { className: 'cycle-day-big tabular', textContent: preg.totalDays + ' ' + t('days_pregnant') }),
+            el('div', { style: 'font-weight:700; font-size:16px; margin-bottom:4px;', textContent: 'Week ' + preg.weeks + ' + Day ' + preg.days + ' · ' + preg.sinceOvulationDays + 'd since ovulation' }),
+            el('div', { className: 'field-help', textContent: preg.trimester + ' · Approximately ' + preg.weeksLeft + ' weeks to go' }),
             el('div', { className: 'bar-track', style: 'height:12px; margin:16px 0 8px; background:rgba(255,255,255,0.65);' }, [
               el('div', { className: 'bar-fill', style: 'width:' + preg.pct + '%; background:var(--pregnancy-pink);' })
             ]),
             el('hr', { className: 'soft-divider' }),
             el('div', { className: 'stats-pair' }, [
               el('div', null, [
-                el('div', { className: 'tabular', style: 'font-size:20px; font-weight:700;', textContent: preg.daysLeft >= 0 ? (preg.daysLeft + ' days') : 'Due passed' }),
-                el('div', { className: 'field-help', textContent: 'To estimated due date' })
+                el('div', { className: 'tabular', style: 'font-size:18px; font-weight:700;', textContent: DateUtil.formatDate(preg.dueDate, state.settings.dateFormat) }),
+                el('div', { className: 'field-help', textContent: t('expected_delivery') + (preg.isConfirmed ? ' (confirmed)' : '') })
               ]),
-              el('div', null, [
+              el('div', { style: 'display:flex; flex-direction:column; gap:6px; align-items:flex-start;' }, [
+                el('div', { className: 'tabular', style: 'font-size:15px; font-weight:700;', textContent: preg.daysLeft >= 0 ? (preg.daysLeft + ' days left') : 'Due passed' }),
                 el('button', { type: 'button', className: 'btn btn-soft btn-sm', textContent: 'Open Pregnancy View', onclick: function () { ui.tab = 'pregnancy'; renderApp(); } })
               ])
             ])
@@ -3186,18 +4073,58 @@
           ]);
         }
 
+        // Integrated Pill Tracker Card (shown when enabled in Settings)
+        var pillCard = null;
+        if (state.settings.pillTracker && state.settings.pillTracker.enabled) {
+          var packInfo = PillEngine.getDayInPack(state, today);
+          var todayPill = PillEngine.getLog(state, today);
+          var pillMeta = PillEngine.getPackMeta(state.settings.pillTracker.packType);
+          var pillTitle = t('pill_tracker') + (state.settings.pillTracker.pillName ? (' · ' + state.settings.pillTracker.pillName) : '');
+          var packLabel = packInfo
+            ? ('Pack Day ' + packInfo.day + '/' + packInfo.total + (packInfo.isPlaceboPhase ? ' (' + t('pill_placebo') + ')' : ''))
+            : pillMeta.label;
+          pillCard = el('section', { className: 'card anim-enter', style: 'display:flex; flex-direction:column; gap:12px;' }, [
+            el('div', { className: 'card-title-row', style: 'margin-bottom:0;' }, [
+              el('div', { style: 'display:flex; align-items:center; gap:8px;' }, [
+                svgPillIcon('var(--primary-text)', 18),
+                el('div', null, [
+                  el('h2', { className: 'card-heading', style: 'font-size:17px;', textContent: pillTitle }),
+                  el('div', { className: 'field-help', textContent: packLabel + ' · ' + (todayPill ? t('pill_' + todayPill.status) : 'Not logged today') })
+                ])
+              ])
+            ]),
+            el('div', { style: 'display:flex; gap:8px; flex-wrap:wrap;' }, ['taken', 'missed', 'placebo'].map(function (pst) {
+              var active = todayPill && todayPill.status === pst;
+              return el('button', {
+                type: 'button',
+                className: 'btn btn-sm ' + (active ? 'btn-primary' : 'btn-outline'),
+                textContent: t('pill_' + pst),
+                onclick: function () {
+                  mutateState(function (d) {
+                    d.pillLogs = d.pillLogs || [];
+                    var idx = d.pillLogs.findIndex(function (x) { return x.date === today; });
+                    if (idx >= 0 && d.pillLogs[idx].status === pst) d.pillLogs.splice(idx, 1);
+                    else if (idx >= 0) { d.pillLogs[idx].status = pst; d.pillLogs[idx].updatedAt = new Date().toISOString(); }
+                    else d.pillLogs.push({ id: generateId('pill'), date: today, status: pst, time: '', notes: '', updatedAt: new Date().toISOString() });
+                  }, t('pill_' + pst));
+                }
+              });
+            }))
+          ]);
+        }
+
         // Quick Log Card (3-column grid, 6 tiles)
         var quickCard = el('section', { className: 'card anim-enter' }, [
           el('div', { className: 'card-title-row' }, [
-            el('h2', { className: 'card-heading', textContent: 'Quick log' }),
+            el('h2', { className: 'card-heading', textContent: t('quick_log') }),
             el('span', { className: 'field-help', textContent: DateUtil.formatDate(today, state.settings.dateFormat) })
           ]),
           el('div', { className: 'quick-grid' }, [
-            { id: 'period', label: 'Period', icon: 'M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z' },
-            { id: 'symptoms', label: 'Symptoms', icon: ['M12 20h9', 'M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z'] },
+            { id: 'period', label: t('period'), icon: 'M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z' },
+            { id: 'symptoms', label: t('symptoms'), icon: ['M12 20h9', 'M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z'] },
             { id: 'mood', label: 'Mood', icon: ['M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z', 'M8 14s1.5 2 4 2 4-2 4-2'] },
             { id: 'temperature', label: 'Temperature', icon: ['M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z'] },
-            { id: 'event', label: 'Event', icon: ['M8 2v4', 'M16 2v4', 'M3 10h18', 'M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'] },
+            { id: 'event', label: t('events'), icon: ['M8 2v4', 'M16 2v4', 'M3 10h18', 'M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'] },
             { id: 'notes', label: 'Notes', icon: ['M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z', 'M14 2v6h6'] }
           ].map(function (item) {
             return el('button', {
@@ -3234,8 +4161,8 @@
         var todayEvents = CalendarEngine.getEventsForDate(state, today);
         var agendaCard = el('section', { className: 'card anim-enter' }, [
           el('div', { className: 'card-title-row' }, [
-            el('h2', { className: 'card-heading', textContent: 'Today & Reminders' }),
-            el('button', { type: 'button', className: 'btn btn-soft btn-sm', textContent: '+ Add Event', onclick: function () { openEventEditorSheet(today, null); } })
+            el('h2', { className: 'card-heading', textContent: t('today_reminders') }),
+            el('button', { type: 'button', className: 'btn btn-soft btn-sm', textContent: t('add_event'), onclick: function () { openEventEditorSheet(today, null); } })
           ]),
           (todayEvents.length === 0 && alerts.length === 0)
             ? el('p', { className: 'field-help', style: 'margin:0;', textContent: 'No events or active reminders today. Tap + Add Event to add birthdays, doctor visits, or daily plans.' })
@@ -3259,7 +4186,7 @@
         ]);
 
         root.appendChild(el('div', { className: 'home-grid' }, [
-          el('div', { className: 'home-left-col' }, [mainCard, quickCard]),
+          el('div', { className: 'home-left-col' }, [mainCard, pillCard, quickCard]),
           el('div', { className: 'home-right-col' }, [calPreview, agendaCard])
         ]));
       }
@@ -3346,7 +4273,7 @@
             var st = CalendarEngine.getDayStatus(state, analysis, iso);
             var evs = CalendarEngine.getEventsForDate(state, iso);
             var syms = state.symptoms.filter(function (s) { return s.date === iso; });
-            var tag = st.isPeriod ? 'Period' : st.isPredictedPeriod ? 'Est. Period' : st.isOvulation ? 'Ovulation' : st.isFertile ? 'Fertile' : '';
+            var tag = st.isPeriod ? t('period') : st.isPredictedPeriod ? t('predicted') : st.isOvulation ? (t('ovulation') + ' (' + t('egg_lifespan_short') + ')') : st.isFertile ? t('fertile') : '';
             return el('button', {
               type: 'button',
               style: 'display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px; border-radius:16px; border:1px solid var(--border); background:' + (iso === today ? 'var(--lavender-light)' : 'var(--card-soft)') + '; text-align:left; width:100%;',
@@ -3376,9 +4303,9 @@
               ? el('p', { className: 'field-help', textContent: 'No upcoming cycle milestones or events in the next 30 days.' })
               : el('div', { style: 'display:flex; flex-direction:column; gap:10px;' }, agendaItems.map(function (item) {
                 var badges = [];
-                if (item.st.isPeriod) badges.push('Period');
-                if (item.st.isPredictedPeriod) badges.push('Expected period');
-                if (item.st.isOvulation) badges.push('Est. ovulation');
+                if (item.st.isPeriod) badges.push(t('period'));
+                if (item.st.isPredictedPeriod) badges.push(t('predicted'));
+                if (item.st.isOvulation) badges.push(t('ovulation') + ' (' + t('egg_lifespan_short') + ')');
                 item.evs.forEach(function (e) { badges.push(e.title + (e.startTime ? ' (' + e.startTime + ')' : '')); });
                 return el('button', {
                   type: 'button',
@@ -3408,10 +4335,13 @@
         var summaryCard = el('section', { className: 'card anim-enter', style: 'margin-bottom:20px;' }, [
           el('div', { className: 'card-title-row' }, [
             el('div', null, [
-              el('h2', { className: 'card-heading', style: 'font-size:22px;', textContent: 'Insights & Cycle History' }),
+              el('h2', { className: 'card-heading', style: 'font-size:22px;', textContent: 'Insights & Period Stats' }),
               el('div', { className: 'field-help', textContent: 'Calculated strictly from your recorded local observations.' })
             ]),
-            el('span', { className: 'field-help', style: 'font-weight:700; color:var(--primary-text);', textContent: analysis.confidence })
+            el('div', { style: 'display:flex; align-items:center; gap:10px; flex-wrap:wrap;' }, [
+              el('span', { className: 'field-help', style: 'font-weight:700; color:var(--primary-text);', textContent: analysis.confidence }),
+              el('button', { type: 'button', className: 'btn btn-primary btn-sm', textContent: '+ ' + t('log_period_start'), onclick: function () { openQuickLogSheet('period', DateUtil.todayISO()); } })
+            ])
           ]),
           el('div', { style: 'display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:12px; margin-bottom:16px;' }, [
             { l: 'Median Cycle', v: analysis.medianCycle + ' days' },
@@ -3470,7 +4400,7 @@
         root.appendChild(el('div', { className: 'grid-2', style: 'margin-bottom:20px;' }, [
           el('section', { className: 'card anim-enter' }, [
             el('h3', { className: 'card-heading', style: 'margin-bottom:4px;', textContent: 'Cycle & Period Trends' }),
-            el('div', { className: 'field-help', style: 'margin-bottom:12px;', textContent: 'Lavender shows cycle length; pink shows recorded bleeding days.' }),
+            el('div', { className: 'field-help', style: 'margin-bottom:12px;', textContent: 'Lavender shows cycle length; red shows recorded period days.' }),
             el('div', { className: 'canvas-wrap' }, [cycleCanvas])
           ]),
           el('section', { className: 'card anim-enter' }, [
@@ -3745,7 +4675,17 @@
         var s = state.settings;
         var usage = StorageManager.getUsageStats();
 
-        // 1. Preferences & Cycle Settings
+        // 1. Preferences, Language, Greeting Name, Pill Tracker & Cycle Settings
+        var nameIn = el('input', { type: 'text', className: 'input', value: s.userName || '', placeholder: 'e.g., Sofia' });
+        var langSel = el('select', {
+          className: 'select',
+          onchange: function () {
+            var nextLang = langSel.value;
+            mutateState(function (d) { d.settings.language = nextLang; }, getLangConfig(nextLang).label);
+          }
+        }, LANGUAGES.map(function (lg) {
+          return el('option', { value: lg.code, textContent: lg.label, selected: (s.language || 'en') === lg.code });
+        }));
         var cycIn = el('input', { type: 'number', min: '18', max: '60', className: 'input mono', value: String(s.cycleLength) });
         var perIn = el('input', { type: 'number', min: '1', max: '15', className: 'input mono', value: String(s.periodLength) });
         var lutIn = el('input', { type: 'number', min: '8', max: '20', className: 'input mono', value: String(s.lutealLength) });
@@ -3761,11 +4701,34 @@
           el('option', { value: 'F', textContent: 'Fahrenheit (°F)', selected: s.temperatureUnit === 'F' })
         ]);
 
+        var pillCfg = s.pillTracker || { enabled: false, packType: '21_7', packStartDate: DateUtil.todayISO(), pillName: '' };
+        var pillEnabledChk = el('input', {
+          type: 'checkbox',
+          className: 'toggle-chk',
+          checked: Boolean(pillCfg.enabled),
+          onchange: function () {
+            mutateState(function (d) {
+              d.settings.pillTracker = d.settings.pillTracker || { enabled: false, packType: '21_7', packStartDate: null, pillName: '' };
+              d.settings.pillTracker.enabled = Boolean(pillEnabledChk.checked);
+              if (d.settings.pillTracker.enabled && !d.settings.pillTracker.packStartDate) {
+                d.settings.pillTracker.packStartDate = DateUtil.todayISO();
+              }
+            }, t('pill_tracker'));
+          }
+        });
+        var pillPackSel = el('select', { className: 'select' }, [
+          el('option', { value: '21_7', textContent: '21 active + 7 break', selected: pillCfg.packType === '21_7' }),
+          el('option', { value: '24_4', textContent: '24 active + 4 placebo', selected: pillCfg.packType === '24_4' }),
+          el('option', { value: '28_daily', textContent: '28 continuous daily', selected: pillCfg.packType === '28_daily' })
+        ]);
+        var pillStartIn = el('input', { type: 'date', className: 'input mono', value: pillCfg.packStartDate || DateUtil.todayISO() });
+        var pillNameIn = el('input', { type: 'text', className: 'input', value: pillCfg.pillName || '', placeholder: 'Optional name' });
+
         var prefsCard = el('section', { className: 'card anim-enter', style: 'display:flex; flex-direction:column; gap:14px;' }, [
           el('div', { className: 'card-title-row' }, [
             el('div', null, [
-              el('h2', { className: 'card-heading', textContent: 'Profile & Settings' }),
-              el('div', { className: 'field-help', textContent: 'Personalize cycle estimates, calendar layout, and appearance.' })
+              el('h2', { className: 'card-heading', textContent: t('nav_profile') }),
+              el('div', { className: 'field-help', textContent: 'Personalize greeting name, language, pill tracking, and cycle settings.' })
             ]),
             el('button', {
               type: 'button', className: 'btn btn-soft btn-sm',
@@ -3774,6 +4737,8 @@
             })
           ]),
           el('div', { className: 'grid-2', style: 'gap:10px;' }, [
+            el('div', { className: 'field' }, [el('label', { className: 'field-label', textContent: t('your_name') }), nameIn]),
+            el('div', { className: 'field' }, [el('label', { className: 'field-label', textContent: t('language_label') }), langSel]),
             el('div', { className: 'field' }, [el('label', { className: 'field-label', textContent: 'Default Cycle Length' }), cycIn]),
             el('div', { className: 'field' }, [el('label', { className: 'field-label', textContent: 'Default Period Length' }), perIn]),
             el('div', { className: 'field' }, [el('label', { className: 'field-label', textContent: 'Luteal Phase Estimate' }), lutIn]),
@@ -3781,17 +4746,38 @@
             el('div', { className: 'field' }, [el('label', { className: 'field-label', textContent: 'Date Format' }), dfSel]),
             el('div', { className: 'field' }, [el('label', { className: 'field-label', textContent: 'First Day of Week' }), fdowSel])
           ]),
+          el('hr', { className: 'soft-divider', style: 'margin:4px 0;' }),
+          el('div', { style: 'display:flex; flex-direction:column; gap:10px;' }, [
+            el('label', { className: 'toggle-row' }, [
+              el('span', { style: 'font-weight:700; font-size:13px;', textContent: t('enable_pill') + ' (' + t('pill_tracker') + ')' }),
+              pillEnabledChk
+            ]),
+            pillCfg.enabled ? el('div', { className: 'grid-2', style: 'gap:10px;' }, [
+              el('div', { className: 'field' }, [el('label', { className: 'field-label', textContent: 'Pack Schedule' }), pillPackSel]),
+              el('div', { className: 'field' }, [el('label', { className: 'field-label', textContent: 'Pack Start Date' }), pillStartIn]),
+              el('div', { className: 'field', style: 'grid-column:1 / -1;' }, [el('label', { className: 'field-label', textContent: 'Pill Brand / Note' }), pillNameIn])
+            ]) : null
+          ]),
           el('div', { style: 'display:flex; gap:10px; flex-wrap:wrap;' }, [
             el('button', {
               type: 'button', className: 'btn btn-primary btn-sm', textContent: 'Save Preferences',
               onclick: function () {
                 mutateState(function (d) {
+                  d.settings.userName = nameIn.value.trim().slice(0, 60);
+                  d.settings.language = langSel.value;
                   d.settings.cycleLength = Math.max(18, Math.min(60, Number(cycIn.value) || 28));
                   d.settings.periodLength = Math.max(1, Math.min(15, Number(perIn.value) || 5));
                   d.settings.lutealLength = Math.max(8, Math.min(20, Number(lutIn.value) || 14));
                   d.settings.temperatureUnit = unitSel.value === 'F' ? 'F' : 'C';
                   d.settings.dateFormat = dfSel.value;
                   d.settings.firstDayOfWeek = Number(fdowSel.value) === 0 ? 0 : 1;
+                  d.settings.pillTracker = d.settings.pillTracker || { enabled: false, packType: '21_7', packStartDate: null, pillName: '' };
+                  d.settings.pillTracker.enabled = Boolean(pillEnabledChk.checked);
+                  if (d.settings.pillTracker.enabled) {
+                    d.settings.pillTracker.packType = pillPackSel.value;
+                    d.settings.pillTracker.packStartDate = DateUtil.isValidISO(pillStartIn.value) ? pillStartIn.value : DateUtil.todayISO();
+                    d.settings.pillTracker.pillName = pillNameIn.value.trim().slice(0, 60);
+                  }
                 }, 'Preferences saved.');
               }
             }),
@@ -3817,27 +4803,62 @@
           ])
         ]);
 
-        // 2. Reminders & Browser Notifications
+        // 2. Smart In-App Popup Reminders & Browser Notifications
+        var popRem = s.popupReminders || { fertile: true, periodStart: true, ovulation: true, pill: true };
         var remTitle = el('input', { type: 'text', className: 'input', placeholder: 'Reminder title' });
-        var remType = el('select', { className: 'select' }, REMINDER_TYPES.map(function (t) {
-          return el('option', { value: t.id, textContent: t.label });
+        var remType = el('select', { className: 'select' }, REMINDER_TYPES.map(function (rt) {
+          return el('option', { value: rt.id, textContent: rt.label });
         }));
         var remDays = el('input', { type: 'number', min: '0', max: '14', className: 'input mono', value: '2', style: 'width:76px;' });
         var remCard = el('section', { className: 'card anim-enter', style: 'display:flex; flex-direction:column; gap:12px;' }, [
           el('div', { className: 'card-title-row' }, [
-            el('h3', { className: 'card-heading', textContent: 'Smart Reminders' }),
-            el('button', {
-              type: 'button', className: 'btn btn-soft btn-sm',
-              textContent: 'Notification Access',
-              onclick: function () {
-                if (!('Notification' in window)) { showToast('Browser notifications are not supported in this browser.', true); return; }
-                Notification.requestPermission().then(function (perm) {
-                  mutateState(function (d) { d.settings.browserNotifications = perm === 'granted'; }, perm === 'granted' ? 'Browser notifications enabled.' : 'Notification permission: ' + perm);
-                });
-              }
-            })
+            el('h3', { className: 'card-heading', textContent: t('popup_reminders') }),
+            el('div', { style: 'display:flex; gap:6px; flex-wrap:wrap;' }, [
+              el('button', {
+                type: 'button', className: 'btn btn-soft btn-sm',
+                textContent: 'Test Popup',
+                onclick: function () {
+                  var todayKey = DateUtil.todayISO();
+                  delete ui.shownReminderDates[todayKey];
+                  checkAndShowPopupReminders(state, CycleEngine.analyze(state), true);
+                }
+              }),
+              el('button', {
+                type: 'button', className: 'btn btn-soft btn-sm',
+                textContent: 'Notification Access',
+                onclick: function () {
+                  if (!('Notification' in window)) { showToast('Browser notifications are not supported in this browser.', true); return; }
+                  Notification.requestPermission().then(function (perm) {
+                    mutateState(function (d) { d.settings.browserNotifications = perm === 'granted'; }, perm === 'granted' ? 'Browser notifications enabled.' : 'Notification permission: ' + perm);
+                  });
+                }
+              })
+            ])
           ]),
-          el('div', { className: 'field-help', textContent: 'In-app reminders work offline whenever LUNA is open. Browser notifications cannot fire reliably when the browser is closed.' }),
+          el('div', { style: 'display:flex; flex-direction:column; gap:8px;' }, [
+            { key: 'fertile', label: t('rem_fertile') },
+            { key: 'periodStart', label: t('rem_period') },
+            { key: 'ovulation', label: t('rem_ovulation') },
+            { key: 'pill', label: t('rem_pill') }
+          ].map(function (item) {
+            var chk = el('input', {
+              type: 'checkbox',
+              className: 'toggle-chk',
+              checked: popRem[item.key] !== false,
+              onchange: function () {
+                mutateState(function (d) {
+                  d.settings.popupReminders = d.settings.popupReminders || { fertile: true, periodStart: true, ovulation: true, pill: true };
+                  d.settings.popupReminders[item.key] = Boolean(chk.checked);
+                }, item.label);
+              }
+            });
+            return el('label', { className: 'toggle-row' }, [
+              el('span', { style: 'font-size:13px; font-weight:600;', textContent: item.label }),
+              chk
+            ]);
+          })),
+          el('hr', { className: 'soft-divider', style: 'margin:4px 0;' }),
+          el('div', { className: 'field-help', textContent: 'In-app popup reminders appear automatically on matching days when you open LUNA.' }),
           el('div', { style: 'display:flex; gap:8px; flex-wrap:wrap;' }, [
             el('div', { style: 'flex:1; min-width:140px;' }, [remTitle]),
             el('div', { style: 'width:160px;' }, [remType]),
@@ -4115,13 +5136,23 @@
         ui.onboardingStep = step || 0;
         var steps = [
           function () {
+            var nameOnb = el('input', { type: 'text', className: 'input', value: realState.settings.userName || '', placeholder: 'e.g., Sofia' });
             return {
               title: 'Welcome to LUNA 🌸',
               body: el('div', { style: 'display:flex; flex-direction:column; gap:12px;' }, [
                 el('p', { style: 'margin:0; font-size:17px; font-weight:600;', textContent: 'Your cycle. Your health. Your calendar.' }),
-                el('p', { className: 'field-help', style: 'margin:0;', textContent: 'Track periods, symptoms, fertility, pregnancy, and everyday life events in one calm, private calendar.' })
+                el('p', { className: 'field-help', style: 'margin:0;', textContent: 'Track periods, symptoms, fertility, pregnancy, and everyday life events in one calm, private calendar.' }),
+                el('div', { className: 'field' }, [
+                  el('label', { className: 'field-label', textContent: t('your_name') + ' (optional)' }),
+                  nameOnb
+                ])
               ]),
-              onNext: function () { openOnboardingModal(1); }
+              onNext: function () {
+                if (nameOnb.value.trim()) {
+                  mutateState(function (d) { d.settings.userName = nameOnb.value.trim().slice(0, 60); }, null);
+                }
+                openOnboardingModal(1);
+              }
             };
           },
           function () {
@@ -4273,21 +5304,90 @@
         host.classList.add('hidden');
       }
 
+      function checkAndShowPopupReminders(state, analysis, isTestPreview) {
+        if (ui.locked) return;
+        var overlayEl = document.getElementById('overlay-root');
+        if (overlayEl && !overlayEl.classList.contains('hidden')) return;
+        var today = DateUtil.todayISO();
+        if (!isTestPreview && ui.shownReminderDates[today]) return;
+
+        var pr = state.settings.popupReminders || {};
+        var st = CalendarEngine.getDayStatus(state, analysis, today);
+        var alerts = [];
+        var isPeriodStart = (state.periods || []).some(function (p) { return p.startDate === today; }) ||
+          (!(state.settings.pregnancyMode && state.pregnancy.active) && analysis.nextPeriodStart === today);
+
+        if (pr.periodStart !== false && isPeriodStart) {
+          alerts.push({ title: t('period'), desc: t('rem_period') });
+        }
+        if (pr.ovulation !== false && st.isOvulation) {
+          alerts.push({ title: t('ovulation'), desc: t('egg_lifespan') });
+        }
+        if (pr.fertile !== false && st.isFertile) {
+          alerts.push({ title: t('fertile'), desc: t('rem_fertile') });
+        }
+        if (pr.pill !== false && state.settings.pillTracker && state.settings.pillTracker.enabled) {
+          var todayPill = PillEngine.getLog(state, today);
+          if (!todayPill) {
+            alerts.push({ title: t('pill_tracker'), desc: t('rem_pill') });
+          }
+        }
+
+        if (alerts.length === 0) {
+          if (isTestPreview) {
+            alerts.push({ title: t('reminder_title'), desc: t('rem_period') + ' / ' + t('rem_fertile') + ' / ' + t('rem_ovulation') });
+          } else {
+            return;
+          }
+        }
+        ui.shownReminderDates[today] = true;
+
+        var body = el('div', { style: 'display:flex; flex-direction:column; gap:10px;' }, alerts.map(function (a) {
+          return el('div', { className: 'notice', style: 'display:flex; flex-direction:column; gap:2px;' }, [
+            el('div', { style: 'font-weight:700;', textContent: '🔔 ' + a.title }),
+            el('div', { className: 'field-help', textContent: a.desc })
+          ]);
+        }));
+
+        Overlay.openModal(t('reminder_title'), body, [
+          el('button', {
+            type: 'button', className: 'btn btn-outline btn-sm', textContent: t('open_settings'),
+            onclick: function () { Overlay.close(); ui.tab = 'profile'; renderApp(); }
+          }),
+          el('button', {
+            type: 'button', className: 'btn btn-primary btn-sm', textContent: t('got_it'),
+            onclick: function () { Overlay.close(); }
+          })
+        ]);
+      }
+
       function renderApp() {
         if (ui.locked) return;
         var state = getActiveState();
         applyTheme(state.settings.theme);
 
+        var langCfg = getLangConfig(state.settings.language || 'en');
+        document.documentElement.lang = langCfg.code;
+        document.documentElement.dir = langCfg.rtl ? 'rtl' : 'ltr';
+
         // Header greeting & date
         var hr = new Date().getHours();
-        var greet = hr < 12 ? 'Good morning 🌸' : (hr < 18 ? 'Good afternoon 🌸' : 'Good evening 🌸');
-        document.getElementById('header-greeting').textContent = greet;
+        var greetBase = hr < 12 ? t('good_morning') : (hr < 18 ? t('good_afternoon') : t('good_evening'));
+        var userName = state.settings.userName && state.settings.userName.trim() ? (', ' + state.settings.userName.trim()) : '';
+        document.getElementById('header-greeting').textContent = greetBase + userName + ' 🌸';
         document.getElementById('header-date').textContent = DateUtil.formatLong(DateUtil.todayISO()) + ' · ' + DateUtil.formatDate(DateUtil.todayISO(), state.settings.dateFormat);
 
         var lockIconBtn = document.getElementById('btn-header-lock');
         if (realState.settings.pinLock && realState.settings.pinLock.enabled) lockIconBtn.classList.remove('hidden');
         else lockIconBtn.classList.add('hidden');
 
+        document.querySelectorAll('.desktop-nav-btn[data-tab]').forEach(function (btn) {
+          btn.textContent = t('nav_' + btn.dataset.tab);
+        });
+        document.querySelectorAll('.bnav-btn[data-tab]').forEach(function (btn) {
+          var sp = btn.querySelector('span');
+          if (sp) sp.textContent = t('nav_' + btn.dataset.tab);
+        });
         document.querySelectorAll('[data-tab]').forEach(function (btn) {
           btn.classList.toggle('active', btn.dataset.tab === ui.tab);
         });
@@ -4301,6 +5401,10 @@
         else if (ui.tab === 'insights') renderInsightsView(main);
         else if (ui.tab === 'pregnancy') renderPregnancyView(main);
         else if (ui.tab === 'profile') renderProfileView(main);
+
+        if (state.settings.onboardingDone || (state.periods && state.periods.length > 0)) {
+          checkAndShowPopupReminders(state, CycleEngine.analyze(state));
+        }
       }
 
       function setLocked(locked) {
